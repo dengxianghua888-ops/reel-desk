@@ -1,0 +1,23 @@
+{
+  "cache_new_mb_plus_2s_idle" : 0,
+  "cache_new_mb_to_first_frame" : 0,
+  "cache_resident_after_pct" : 0,
+  "cache_resident_before_pct" : 0,
+  "calibration_counter_mb" : 32,
+  "calibration_read_mb" : 32,
+  "disk_read_mb_plus_2s_idle" : 1,
+  "disk_read_mb_to_first_frame" : 1,
+  "evict" : false,
+  "file" : "sample-4k-hlg-vfr-10min.mov",
+  "file_bytes" : 1813721960,
+  "first_frame_pixfmt" : "x420",
+  "first_frame_pts_s" : 0.0080000000000000002,
+  "first_frame_size" : "3840x2160",
+  "inblock_ops_to_first_frame" : 0,
+  "mode" : "open",
+  "open_to_first_frame_ms" : 1126.0440000000001,
+  "open_to_ready_ms" : 1085.5889999999999,
+  "open_to_seeked_ms" : 1126.0219999999999,
+  "open_to_segments_ms" : 1085.8520000000001,
+  "read_share_of_file_pct" : 0.058000000000000003
+}

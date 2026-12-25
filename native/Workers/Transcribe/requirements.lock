@@ -1,0 +1,6 @@
+# Direct dependency versions; setup records the complete resolved freeze.
+# Runtime: CPython 3.12, macOS arm64. This is a separate venv, never the app host env.
+mlx-whisper==0.4.3
+onnxruntime==1.29.0
+numpy==2.5.3
+huggingface-hub==1.30.0

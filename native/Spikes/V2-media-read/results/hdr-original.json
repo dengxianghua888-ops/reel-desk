@@ -1,0 +1,127 @@
+{
+  "apple_hlg_vs_selfconvert" : {
+    "delta_e_itp_max" : 1.871,
+    "delta_e_itp_mean" : 0.53000000000000003,
+    "delta_e_itp_p50" : 0.55000000000000004,
+    "delta_e_itp_p99" : 0.96999999999999997,
+    "mean_abs_diff_10bit_codes" : 0.39700000000000002,
+    "mean_rgb_a" : [
+      0.48799999999999999,
+      0.51300000000000001,
+      0.49199999999999999
+    ],
+    "mean_rgb_b" : [
+      0.48699999999999999,
+      0.51200000000000001,
+      0.49099999999999999
+    ],
+    "pct_pixels_de_over_1" : 0.84199999999999997,
+    "pct_pixels_de_over_5" : 0,
+    "psnr_db" : 63.722999999999999
+  },
+  "codec" : "hvc1",
+  "decoded_buffer_color_attachments" : {
+    "CVImageBufferChromaLocationBottomField" : "Left",
+    "CVImageBufferChromaLocationTopField" : "Left",
+    "CVImageBufferYCbCrMatrix" : "ITU_R_2020"
+  },
+  "fd_color_primaries" : "（没有这个键）",
+  "fd_transfer_function" : "（没有这个键）",
+  "fd_ycbcr_matrix" : "ITU_R_2020",
+  "ffmpeg_candidates_y_psnr_db" : [
+    25.876999999999999,
+    25.872,
+    25.904,
+    25.911999999999999,
+    25.934999999999999,
+    25.93,
+    "inf",
+    25.931000000000001,
+    25.913,
+    25.905999999999999,
+    25.934000000000001,
+    25.975999999999999,
+    26.073
+  ],
+  "ffmpeg_frame_index_matched" : 6,
+  "file" : "sample-4k-hlg-vfr-10min.mov",
+  "format_color_keys" : {
+    "BitsPerComponent" : "10",
+    "CVImageBufferChromaLocationBottomField" : "Left",
+    "CVImageBufferChromaLocationTopField" : "Left",
+    "CVImageBufferYCbCrMatrix" : "ITU_R_2020",
+    "FullRangeVideo" : "0"
+  },
+  "frame_pts_s" : 5.4000000000000004,
+  "hlg_buffer_color_attachments" : {
+    "CVImageBufferChromaLocationBottomField" : "Left",
+    "CVImageBufferChromaLocationTopField" : "Left",
+    "CVImageBufferYCbCrMatrix" : "ITU_R_2020"
+  },
+  "media_characteristics" : [
+    "AVMediaCharacteristicVisual",
+    "public.main-program-content",
+    "public.uses-wide-gamut-color-space",
+    "AVMediaCharacteristicFrameBased"
+  ],
+  "mode" : "hdr",
+  "player_eligible_for_hdr_playback" : false,
+  "rgb_hlg2020_compare" : {
+    "delta_e_itp_max" : 2.0960000000000001,
+    "delta_e_itp_mean" : 0.52500000000000002,
+    "delta_e_itp_p50" : 0.55000000000000004,
+    "delta_e_itp_p99" : 0.79000000000000004,
+    "mean_abs_diff_10bit_codes" : 0.39100000000000001,
+    "mean_rgb_a" : [
+      0.48799999999999999,
+      0.51300000000000001,
+      0.49199999999999999
+    ],
+    "mean_rgb_b" : [
+      0.48699999999999999,
+      0.51200000000000001,
+      0.49099999999999999
+    ],
+    "pct_pixels_de_over_1" : 0.41899999999999998,
+    "pct_pixels_de_over_5" : 0,
+    "psnr_db" : 63.914000000000001
+  },
+  "rgb_hlg2020_selfconvert_vs_ffmpeg" : {
+    "delta_e_itp_max" : 1.631,
+    "delta_e_itp_mean" : 0.044999999999999998,
+    "delta_e_itp_p50" : 0.01,
+    "delta_e_itp_p99" : 0.59999999999999998,
+    "mean_abs_diff_10bit_codes" : 0.037999999999999999,
+    "mean_rgb_a" : [
+      0.48699999999999999,
+      0.51200000000000001,
+      0.49099999999999999
+    ],
+    "mean_rgb_b" : [
+      0.48699999999999999,
+      0.51200000000000001,
+      0.49099999999999999
+    ],
+    "pct_pixels_de_over_1" : 0.081000000000000003,
+    "pct_pixels_de_over_5" : 0,
+    "psnr_db" : 75.043999999999997
+  },
+  "sdr_buffer_color_attachments" : {
+    "CVImageBufferChromaLocationBottomField" : "Left",
+    "CVImageBufferChromaLocationTopField" : "Left",
+    "CVImageBufferYCbCrMatrix" : "ITU_R_2020"
+  },
+  "sdr_png" : "original-preview-sdr.png",
+  "sdr_preview_mean_rgb_8bit" : [
+    124.121,
+    130.69399999999999,
+    125.01600000000001
+  ],
+  "track_contains_hdr_video" : false,
+  "yuv_identical_pct" : 100,
+  "yuv_psnr_db" : {
+    "cb" : "inf",
+    "cr" : "inf",
+    "y" : "inf"
+  }
+}

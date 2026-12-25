@@ -1,0 +1,2 @@
+# 构建产物和模块缓存（native/scripts/build.sh）。
+/.build/

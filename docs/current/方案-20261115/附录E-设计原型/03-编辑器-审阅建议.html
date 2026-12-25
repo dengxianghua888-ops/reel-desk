@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>审阅建议 · 剪辑 Agent 原型</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="editor.css">
+<style>
+  .ws { --left: 0px; --assist: 360px; }
+  .left { display: none; }
+  /* 助手栏 */
+  .ahead { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 12px; border-bottom: 1px solid var(--border); flex: none; }
+  .ahead b { font-size: 13px; }
+  .tabs { display: flex; gap: 16px; padding: 0 12px; border-bottom: 1px solid var(--border); height: 36px; align-items: stretch; flex: none; }
+  .tabs span { display: flex; align-items: center; gap: 6px; color: var(--muted-foreground); border-bottom: 2px solid transparent; }
+  .tabs span.on { color: var(--foreground); border-bottom-color: var(--foreground); }
+  .msgs { flex: 1; overflow: hidden; padding: 12px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.6; }
+  .who { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted-foreground); margin-bottom: 6px; }
+  .who .av { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-strong); color: var(--muted-foreground); }
+  .who .av.ag { background: var(--agent-muted); color: var(--agent-text); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .me { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 10px 12px; }
+  .task { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted-foreground); margin-top: 8px; }
+  .task .ok { color: var(--success-text); display: inline-flex; align-items: center; gap: 4px; }
+  .step { height: 20px; padding: 0 6px; border-radius: 4px; background: var(--accent); display: inline-flex; align-items: center; }
+  .card { border: 1px solid var(--agent-border); border-left: 3px solid var(--agent); border-radius: var(--r-lg); background: #1a1622; padding: 12px; font-size: 13px; line-height: 1.5; }
+  .card h5 { font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .card .meta { color: var(--muted-foreground); font-size: 12px; margin: 2px 0 6px; }
+  .item { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 5px 6px; border-radius: 4px; }
+  .item.cur { background: rgba(139,92,246,.18); }
+  .item .t { font-family: var(--font-mono); font-size: 12px; color: var(--agent-text); }
+  .item .why { color: var(--muted-foreground); font-size: 12px; }
+  .scope { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 10px; font-size: 12px; color: var(--muted-foreground); }
+  .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .composer { border-top: 1px solid var(--border); padding: 10px 12px 12px; flex: none; }
+  .box { border: 1px solid var(--border-strong); border-radius: var(--r-lg); background: var(--card); padding: 8px; }
+  .box .ta { min-height: 44px; color: var(--subtle-foreground); font-size: 14px; padding: 2px 2px 6px; }
+  .box .row2 { display: flex; align-items: center; gap: 6px; }
+  .send { width: 28px; height: 28px; border-radius: 50%; background: var(--foreground); color: #111; display: inline-flex; align-items: center; justify-content: center; margin-left: auto; }
+  /* 属性栏里的建议详情 */
+  .chg { margin: 10px 12px; border: 1px solid var(--agent-border); border-radius: var(--r-lg); background: #1a1622; padding: 10px 12px; font-size: 13px; line-height: 1.55; }
+  .chg .k { color: var(--subtle-foreground); font-size: 12px; margin-top: 6px; }
+  .strike { text-decoration: line-through; text-decoration-color: var(--agent); text-decoration-thickness: 2px; color: var(--agent-text); }
+  .collapsed h4 { color: var(--muted-foreground); }
+  .tbar-note { color: var(--agent-text); font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <button class="btn btn-icon"><svg class="i"><use href="#i-arrow-left"/></svg></button>
+    <span class="title">第 12 期｜为什么你的视频没人看完</span>
+    <span class="saved"><svg class="i i-14"><use href="#i-check"/></svg>已保存</span>
+    <button class="btn btn-icon"><svg class="i"><use href="#i-undo"/></svg></button>
+    <button class="btn btn-icon"><svg class="i"><use href="#i-redo"/></svg></button>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost"><svg class="i"><use href="#i-clock"/></svg>活动<span class="count">1</span></button>
+    <span class="pill"><span class="dot"></span>Claude Code 已连接</span>
+    <button class="btn btn-icon on" title="助手栏 ⌘J"><svg class="i"><use href="#i-panel-right"/></svg></button>
+    <button class="btn btn-primary"><svg class="i"><use href="#i-share"/></svg>导出</button>
+  </div>
+
+  <div class="ws">
+    <div class="rail">
+      <button class="btn btn-icon" title="素材"><svg class="i i-20"><use href="#i-film"/></svg></button>
+      <button class="btn btn-icon" title="文字稿"><svg class="i i-20"><use href="#i-file-text"/></svg></button>
+      <button class="btn btn-icon"><svg class="i i-20"><use href="#i-type"/></svg></button>
+      <button class="btn btn-icon"><svg class="i i-20"><use href="#i-smile"/></svg></button>
+      <button class="btn btn-icon"><svg class="i i-20"><use href="#i-music"/></svg></button>
+      <button class="btn btn-icon"><svg class="i i-20"><use href="#i-captions"/></svg></button>
+    </div>
+    <div class="left"></div>
+
+    <div class="preview">
+      <div class="stage">
+        <span class="after-tag badge badge-agent"><svg class="i i-14"><use href="#i-sparkles"/></svg>建议后</span>
+        <span class="ab seg"><span>原版</span><span class="on-agent">建议后</span></span>
+        <div class="shot frame"><div class="sub" style="font-size:18px">我们先看一个例子</div></div>
+      </div>
+      <div class="transport">
+        <span class="tc"><b>00:00:39:15</b> <span>/ 00:07:12:08</span></span>
+        <div class="center">
+          <button class="btn btn-icon"><svg class="i"><use href="#i-step-back"/></svg></button>
+          <button class="btn btn-icon" style="color:var(--foreground)"><svg class="i"><use href="#i-pause"/></svg></button>
+          <button class="btn btn-icon"><svg class="i"><use href="#i-step-forward"/></svg></button>
+          <button class="btn btn-icon"><svg class="i"><use href="#i-repeat"/></svg></button>
+        </div>
+        <span class="muted" style="font-size:12px">正在试听第 3 处接点</span>
+      </div>
+    </div>
+
+    <div class="insp">
+      <div class="phead">建议的改动<span class="badge badge-agent">第 3 / 23 处</span></div>
+      <div class="chg">
+        <div style="display:flex;align-items:center;gap:6px"><span class="badge badge-agent">删除</span><span class="mono" style="font-size:12px">00:41.5 – 00:43.0 · 1.5 秒</span></div>
+        <div class="k">文字稿</div>
+        <div><span class="strike">我们先，我们先看</span> 我们先看一个例子</div>
+        <div class="k">理由</div>
+        <div>开头说了两遍，第二遍更完整</div>
+        <div class="k">依据</div>
+        <div>方法"口播精剪"：重复的开头保留后一遍</div>
+        <div class="acts" style="margin-top:10px">
+          <button class="btn btn-agent">采用此处<span class="kbd" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">Y</span></button>
+          <button class="btn btn-secondary">跳过此处<span class="kbd">N</span></button>
+        </div>
+      </div>
+      <div class="sec collapsed"><h4><svg class="i i-14"><use href="#i-chevron-right"/></svg>片段属性 · 口播-主机位.mov</h4></div>
+    </div>
+
+    <!-- 助手栏 -->
+    <div class="assist">
+      <div class="ahead">
+        <svg class="i" style="color:var(--agent-text)"><use href="#i-sparkles"/></svg><b>助手</b>
+        <span class="seg" style="margin-left:auto"><span class="on">只建议</span><span>自动可逆</span><span>全自动</span></span>
+        <button class="btn btn-icon"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="tabs"><span class="on">对话</span><span>活动<span class="count">1</span></span></div>
+      <div class="msgs">
+        <div>
+          <div class="who"><span class="av"><svg class="i i-14"><use href="#i-user"/></svg></span>你 · 14:31</div>
+          <div class="me">
+            <div class="chips"><span class="chip"><svg class="i"><use href="#i-film"/></svg>画面 1 · 全片</span><span class="chip"><svg class="i"><use href="#i-quote"/></svg>文字稿 · 全部</span></div>
+            把口误和重复去掉，讲案例时的停顿保留。
+          </div>
+        </div>
+        <div>
+          <div class="who"><span class="av ag"><svg class="i i-14"><use href="#i-sparkles"/></svg></span>口播剪辑助手
+            <span class="chip chip-agent" style="height:20px"><svg class="i"><use href="#i-book"/></svg>口播精剪</span>
+            <span class="chip chip-agent" style="height:20px"><svg class="i"><use href="#i-palette"/></svg>忠实轻剪</span></div>
+          <div>找到 23 处口误和重复，讲案例前后的停顿都没动。</div>
+          <div class="task"><span class="ok"><svg class="i i-14"><use href="#i-check"/></svg>已完成</span>48 秒 · ¥0.32
+            <span class="step">读文字稿</span><span class="step">取画面 ×12</span><span class="step">试运行 23 条命令</span></div>
+        </div>
+        <div class="card">
+          <h5>建议：去掉口误和重复<span class="badge badge-agent" style="margin-left:auto">待审阅</span></h5>
+          <div class="meta">23 处删减 · 8:41 → 7:12（少 1 分 29 秒）· 基于 14:32 的版本</div>
+          <div class="item"><span class="t">00:12</span><div>删"嗯，那个"<div class="why">填充词</div></div></div>
+          <div class="item cur"><span class="t">00:41</span><div>删重复的第一遍<div class="why">第二遍更完整</div></div></div>
+          <div class="item"><span class="t">01:05</span><div><svg class="i i-14" style="vertical-align:-2px;color:var(--agent-text)"><use href="#i-lock"/></svg> 保留 0.8 秒停顿<div class="why">你确认过的规则"讲案例前停顿保留"</div></div></div>
+          <div style="font-size:12px;color:var(--primary-text);padding:2px 6px">还有 20 处</div>
+          <div class="scope"><svg class="i i-14"><use href="#i-lock"/></svg>只改画面 1、原声；保护否定词、数字、引用</div>
+          <div class="acts">
+            <button class="btn btn-agent">采用全部</button>
+            <button class="btn btn-secondary">逐条审阅</button>
+            <button class="btn btn-ghost">拒绝</button>
+            <button class="btn btn-ghost">接着改</button>
+          </div>
+        </div>
+      </div>
+      <div class="composer">
+        <div class="box">
+          <div class="chips"><span class="chip"><svg class="i"><use href="#i-image"/></svg>画面 00:00:41:15<svg class="i" style="margin-left:2px"><use href="#i-x"/></svg></span></div>
+          <div class="ta">接着说，比如：再压到 6 分钟，案例都保留</div>
+          <div class="row2">
+            <button class="btn btn-icon" title="@ 助手、方法、风格"><svg class="i"><use href="#i-at"/></svg></button>
+            <span class="chip"><svg class="i"><use href="#i-book"/></svg>口播精剪</span>
+            <span class="chip"><svg class="i"><use href="#i-palette"/></svg>忠实轻剪</span>
+            <span class="send"><svg class="i"><use href="#i-send"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl">
+      <div class="tbar">
+        <button class="btn btn-icon on"><svg class="i"><use href="#i-pointer"/></svg></button>
+        <button class="btn btn-icon"><svg class="i"><use href="#i-scissors"/></svg></button>
+        <button class="btn btn-icon"><svg class="i"><use href="#i-split"/></svg></button>
+        <button class="btn btn-icon"><svg class="i"><use href="#i-trash"/></svg></button>
+        <span class="sep"></span>
+        <button class="btn btn-icon on"><svg class="i"><use href="#i-waves"/></svg></button>
+        <button class="btn btn-icon on"><svg class="i"><use href="#i-magnet"/></svg></button>
+        <button class="btn btn-icon on"><svg class="i"><use href="#i-link"/></svg></button>
+        <span class="sep"></span>
+        <div class="zoom"><svg class="i i-14"><use href="#i-zoom-out"/></svg><span class="tr"><i></i></span><svg class="i i-14"><use href="#i-zoom-in"/></svg></div>
+        <span class="spacer"></span>
+        <button class="btn btn-secondary"><svg class="i i-14"><use href="#i-command"/></svg>命令<span class="kbd">⌘K</span></button>
+      </div>
+      <div class="tracks" id="tracks">
+        <div class="review" id="review">
+          <span class="lbl"><svg class="i i-14"><use href="#i-sparkles"/></svg>建议：去掉口误和重复</span>
+          <span class="spacer"></span>
+          <button class="btn btn-icon" style="height:24px;width:24px"><svg class="i i-14"><use href="#i-chevron-left"/></svg></button>
+          <span class="mono" style="font-size:12px">第 3 / 23 处</span>
+          <button class="btn btn-icon" style="height:24px;width:24px"><svg class="i i-14"><use href="#i-chevron-right"/></svg></button>
+          <span class="sep"></span>
+          <button class="btn btn-secondary" style="height:24px">采用此处 <span class="kbd">Y</span></button>
+          <button class="btn btn-ghost" style="height:24px">跳过此处 <span class="kbd">N</span></button>
+          <span class="sep"></span>
+          <button class="btn btn-agent" style="height:24px">采用全部</button>
+          <button class="btn btn-ghost" style="height:24px">拒绝全部</button>
+          <div class="marks" id="marks"></div>
+        </div>
+        <div class="ruler" id="ruler" style="background-image:repeating-linear-gradient(90deg, var(--border-strong) 0 1px, transparent 1px 7.9px)"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script>
+<script>
+const PX = 7.9, HEAD = 132;
+const ruler = document.getElementById('ruler');
+for (let s = 0; s <= 120; s += 10) {
+  const m = Math.floor(s / 60), r = s % 60;
+  ruler.insertAdjacentHTML('beforeend', `<span style="left:${s * PX}px">${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}</span>`);
+}
+const dels = [[12.4,13.6],[27,28.2],[41.5,43],[55.2,56],[70,72.5],[101,103.5]];
+const marks = document.getElementById('marks');
+dels.forEach((d, k) => marks.insertAdjacentHTML('beforeend', `<i class="${k === 2 ? 'cur' : ''}" style="left:${d[0] * PX}px"></i>`));
+const delHTML = (c0) => dels.filter(d => d[0] >= c0[0] && d[1] <= c0[1]).map(d => `<div class="del" style="left:${(d[0]-c0[0]) * PX}px;width:${(d[1]-d[0]) * PX}px"></div>`).join('');
+const tracks = [
+  { name: '字幕', icon: 'captions', h: 30, type: 't', clips: [[2,9,'其实大多数人做视频'],[9.5,17,'第一步就错了'],[18,27,'他们一上来就想怎么剪'],[28,36,'但真正决定完播率的'],[36.5,44,'我们先看一个例子'],[45,55,'我举个例子'],[56,66,'上个月我做了一条视频'],[67,76,'前三秒只讲了一句话'],[77,88,'完播率翻了一倍'],[89,99,'为什么会这样？'],[100,110,'我们拆开来看'],[111,120,'第一，钩子要具体']] },
+  { name: '画面 2', icon: 'image', h: 42, type: 'v', clips: [[46,55,'街景.mp4','broll'],[92,100,'后台数据截图.png','screen']] },
+  { name: '画面 1', icon: 'film', h: 54, type: 'v', clips: [[0,34,'口播-主机位.mov',''],[34,71,'口播-主机位.mov',''],[71,121,'口播-主机位.mov','']] },
+  { name: '原声', icon: 'volume', h: 42, type: 'a', clips: [[0,34,'口播-主机位.mov',1],[34,71,'口播-主机位.mov',2],[71,121,'口播-主机位.mov',3]] },
+  { name: '音乐', icon: 'music', h: 32, type: 'a', quiet: true, clips: [[0,121,'轻快钢琴.mp3',7]] },
+];
+const box = document.getElementById('tracks');
+tracks.forEach(t => {
+  let lane = '';
+  t.clips.forEach(c => {
+    const left = c[0] * PX, w = (c[1] - c[0]) * PX - 2;
+    const del = (t.name === '画面 1' || t.name === '原声') ? delHTML(c) : '';
+    if (t.type === 't') lane += `<div class="clip t" style="left:${left}px;width:${w}px"><span class="cn">${c[2]}</span></div>`;
+    if (t.type === 'v') {
+      let strip = '';
+      for (let k = 0; k < Math.ceil(w / 70); k++) strip += `<div class="frame ${c[3] || ''}"></div>`;
+      lane += `<div class="clip v" style="left:${left}px;width:${w}px"><span class="cn">${c[2]}</span><div class="strip">${strip}</div>${del}</div>`;
+    }
+    if (t.type === 'a') lane += `<div class="clip a" style="left:${left}px;width:${w}px"><span class="cn">${c[2]}</span><div class="wave" data-seed="${c[3]}" ${t.quiet ? 'data-quiet="1"' : ''}></div>${del}</div>`;
+  });
+  box.insertAdjacentHTML('beforeend', `<div class="track" style="height:${t.h}px"><div class="th2"><svg class="i i-14"><use href="#i-${t.icon}"/></svg><span class="nm2">${t.name}</span><span class="ic"><svg class="i i-14"><use href="#i-eye"/></svg><svg class="i i-14"><use href="#i-lock"/></svg></span></div><div class="lane">${lane}</div></div>`);
+});
+document.querySelectorAll('.wave').forEach(w => { waveform(w, Number(w.dataset.seed)); if (w.dataset.quiet) w.style.transform = 'scaleY(.45)'; });
+box.insertAdjacentHTML('beforeend', `<div class="playhead" style="left:${HEAD + 39.5 * PX}px"></div>`);
+</script>
+</body>
+</html>

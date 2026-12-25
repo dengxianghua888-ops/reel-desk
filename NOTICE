@@ -1,0 +1,17 @@
+剪辑 Agent (Editing Agent)
+Copyright 2026 剪辑 Agent 作者 (The Editing Agent Authors)
+
+本仓库按 Apache License 2.0 授权，全文见 LICENSE。
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+第三方内容 / Third-party material
+
+1. docs/current/方案-20261115/附录E-设计原型/icons.js
+   设计原型用的图标，部分路径取自或仿自 Lucide（https://lucide.dev）。
+   Lucide 按 ISC License 授权，其中源自 Feather 的图标按 MIT License 授权，
+   全文见同目录的 LUCIDE-LICENSE.txt。
+
+2. native/Workers/Transcribe/python-LICENSE.txt
+   口播转写工作进程所锁定的 CPython 运行时的许可证全文。
+
+Python 运行时、转写模型和 ffmpeg 都不在本仓库里，由使用者自己安装，各按其许可证使用。

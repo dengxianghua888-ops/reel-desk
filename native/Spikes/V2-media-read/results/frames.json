@@ -1,0 +1,38 @@
+{
+  "cuts" : [
+    {
+      "comp_at_s" : 0,
+      "in_after_keyframe_ms" : 425.33300000000003,
+      "src_in_s" : 60.454999999999998,
+      "src_out_s" : 71.462999999999994
+    },
+    {
+      "comp_at_s" : 11.007999999999999,
+      "in_after_keyframe_ms" : 558.66700000000003,
+      "src_in_s" : 300.673,
+      "src_out_s" : 309.68099999999998
+    },
+    {
+      "comp_at_s" : 20.015999999999998,
+      "in_after_keyframe_ms" : 358.66699999999997,
+      "src_in_s" : 480.53699999999998,
+      "src_out_s" : 491.53699999999998
+    }
+  ],
+  "file" : "sample-4k-hlg-vfr-10min.mov",
+  "source_frames" : {
+    "first_pts_s" : 0.0080000000000000002,
+    "frame_dur_ms_max" : 54.667000000000002,
+    "frame_dur_ms_min" : 25.332999999999998,
+    "frame_dur_top" : [
+      "33.333ms×12850",
+      "25.333ms×2570",
+      "41.333ms×2570",
+      "54.667ms×9"
+    ],
+    "frames" : 18000,
+    "gop_frames_max" : 30,
+    "gop_frames_min" : 30,
+    "keyframes" : 600
+  }
+}

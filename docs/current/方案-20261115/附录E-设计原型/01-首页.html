@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>首页 · 剪辑 Agent 原型</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .topbar { height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 16px 0 84px;
+    border-bottom: 1px solid var(--border); background: var(--panel); position: relative; }
+  .lights { position: absolute; left: 16px; top: 15px; display: flex; gap: 8px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; background: #3a3a3a; display: block; }
+  .app-name { font-weight: 600; font-size: 13px; }
+  .spacer { flex: 1; }
+  .search { width: 260px; }
+  .main { padding: 28px 40px; height: calc(100% - 44px); overflow: hidden; }
+  .head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px; }
+  .head h1 { font-size: 24px; font-weight: 600; }
+  .head .count { color: var(--muted-foreground); font-size: 14px; }
+  .head .sort { margin-left: auto; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px 20px; }
+  .card { border-radius: var(--r-lg); }
+  .thumb { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden;
+    border: 1px solid var(--border); }
+  .thumb .dur { position: absolute; right: 6px; bottom: 6px; padding: 1px 5px; border-radius: 4px;
+    background: rgba(0,0,0,.65); font-size: 11px; z-index: 2; }
+  .card h3 { font-size: 13px; font-weight: 500; margin: 10px 0 4px; line-height: 1.45;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { display: flex; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 12px; }
+  .meta .badge { margin-left: auto; }
+  .hover .thumb { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .hover .overlay { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,.45); }
+  .hover .more { position: absolute; top: 6px; right: 6px; z-index: 4; }
+  .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.12); z-index: 2; }
+  .progress b { display: block; height: 100%; width: 62%; background: var(--primary); }
+  .agent-pill { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 12px;
+    background: var(--card); border: 1px solid var(--border-strong); font-size: 12px; color: var(--muted-foreground); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+  .note { position: absolute; left: 40px; bottom: 18px; font-size: 12px; color: var(--subtle-foreground); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="lights"><i></i><i></i><i></i></div>
+  <span class="app-name">剪辑 Agent</span>
+  <span class="spacer"></span>
+  <div class="input search"><svg class="i i-14 muted"><use href="#i-search"/></svg><span class="ph">搜索作品</span></div>
+  <span class="agent-pill"><span class="dot"></span>Claude Code 已连接</span>
+  <button class="btn btn-secondary btn-md"><svg class="i"><use href="#i-folder-open"/></svg>打开工程包</button>
+  <button class="btn btn-primary btn-md"><svg class="i"><use href="#i-plus"/></svg>新建作品</button>
+  <button class="btn btn-icon" title="设置"><svg class="i"><use href="#i-settings"/></svg></button>
+</div>
+
+<div class="main">
+  <div class="head">
+    <h1>作品</h1><span class="count">10 个</span>
+    <span class="sort seg"><span class="on">最近修改</span><span>名称</span><span>创建时间</span></span>
+  </div>
+
+  <div class="grid">
+    <div class="card hover">
+      <div class="thumb frame"><span class="dur mono">8:41</span>
+        <div class="overlay"><button class="btn btn-primary btn-md">打开</button></div>
+        <button class="btn btn-icon more btn-secondary"><svg class="i"><use href="#i-more"/></svg></button>
+      </div>
+      <h3>第 12 期｜为什么你的视频没人看完</h3>
+      <div class="meta"><span>今天 14:32</span><span class="badge">未导出</span></div>
+    </div>
+    <div class="card">
+      <div class="thumb frame warm"><span class="dur mono">6:05</span><div class="progress"><b></b></div></div>
+      <h3>第 11 期｜我用三个月做到一万粉，踩过的坑都在这里了，包括被限流的那两周</h3>
+      <div class="meta"><span>昨天 21:10</span><span class="badge badge-primary">正在导出 62%</span></div>
+    </div>
+    <div class="card">
+      <div class="thumb frame cool"><span class="dur mono">12:47</span></div>
+      <h3>访谈｜和独立剪辑师老周聊接活</h3>
+      <div class="meta"><span>11 月 14 日</span><span class="badge badge-success">已导出 · 3 天前</span></div>
+    </div>
+    <div class="card">
+      <div class="thumb frame broll"><span class="dur mono">2:58</span></div>
+      <h3>云南 Vlog 第一天</h3>
+      <div class="meta"><span>11 月 12 日</span><span class="badge badge-success">已导出 · 5 天前</span></div>
+    </div>
+    <div class="card">
+      <div class="thumb frame screen"><span class="dur mono">15:20</span></div>
+      <h3>教程｜剪映转场的 5 个常见错误</h3>
+      <div class="meta"><span>11 月 10 日</span><span class="badge">未导出</span></div>
+    </div>
+    <div class="card">
+      <div class="thumb frame"><span class="dur mono">9:12</span></div>
+      <h3>第 10 期｜选题比剪辑重要十倍</h3>
+      <div class="meta"><span>11 月 8 日</span><span class="badge badge-success">已导出 · 9 天前</span></div>
+    </div>
+    <div class="card">
+      <div class="thumb frame warm"><span class="dur mono">0:58</span></div>
+      <h3>口播切片 · 开场 60 秒</h3>
+      <div class="meta"><span>11 月 7 日</span><span class="badge badge-success">已导出 · 10 天前</span></div>
+    </div>
+    <div class="card">
+      <div class="thumb frame cool"><span class="dur mono">7:33</span></div>
+      <h3>第 9 期｜别再用模板了</h3>
+      <div class="meta"><span>11 月 3 日</span><span class="badge badge-success">已导出 · 2 周前</span></div>
+    </div>
+    <div class="card">
+      <div class="thumb frame broll"><span class="dur mono">4:16</span></div>
+      <h3>产品种草｜一台相机拍一年</h3>
+      <div class="meta"><span>10 月 29 日</span><span class="badge">未导出</span></div>
+    </div>
+    <div class="card">
+      <div class="thumb" style="background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--subtle-foreground)"><svg class="i i-20"><use href="#i-film"/></svg></div>
+      <h3>未命名作品 1</h3>
+      <div class="meta"><span>10 月 28 日</span><span class="badge">空作品</span></div>
+    </div>
+  </div>
+  <div class="note">原型 · 假数据 · 第一张卡是悬停状态，第二张是正在导出</div>
+</div>
+<script src="icons.js"></script>
+</body>
+</html>

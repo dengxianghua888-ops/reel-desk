@@ -1,0 +1,88 @@
+{
+  "accesslog_dropped_video_frames" : -1,
+  "cut_windows_1s" : [
+    {
+      "cut_at_s" : 11.007999999999999,
+      "delivered" : 59,
+      "dropped" : 0,
+      "expected" : 59,
+      "hiccup_ms_max" : 1.365,
+      "late_ms_max" : 1.444
+    },
+    {
+      "cut_at_s" : 20.015999999999998,
+      "delivered" : 59,
+      "dropped" : 0,
+      "expected" : 59,
+      "hiccup_ms_max" : 1.421,
+      "late_ms_max" : 1.478
+    }
+  ],
+  "cuts" : [
+    {
+      "comp_at_s" : 0,
+      "in_after_keyframe_ms" : 425.33300000000003,
+      "src_in_s" : 60.454999999999998,
+      "src_out_s" : 71.462999999999994
+    },
+    {
+      "comp_at_s" : 11.007999999999999,
+      "in_after_keyframe_ms" : 558.66700000000003,
+      "src_in_s" : 300.673,
+      "src_out_s" : 309.68099999999998
+    },
+    {
+      "comp_at_s" : 20.015999999999998,
+      "in_after_keyframe_ms" : 358.66699999999997,
+      "src_in_s" : 480.53699999999998,
+      "src_out_s" : 491.53699999999998
+    }
+  ],
+  "delivered_frames" : 897,
+  "display_offset_ms_abs_max" : 8.6669999999999998,
+  "display_offset_over_2ms" : 127,
+  "display_offset_values_ms" : [
+    0,
+    8.6669999999999998
+  ],
+  "dropped_at_s" : [
+
+  ],
+  "dropped_frames" : 0,
+  "dropped_frames_strict_2ms" : 127,
+  "expected_frames" : 897,
+  "file" : "sample-4k-hlg-vfr-10min.mov",
+  "footprint_mb" : 17.157,
+  "hiccup_ms_max" : 129.88300000000001,
+  "hiccups_over_20ms" : [
+    "0.05s:+129.883ms"
+  ],
+  "late_ms_max" : 1.5109999999999999,
+  "late_ms_p50" : 0.80000000000000004,
+  "late_ms_p99" : 1.5,
+  "late_over_1_frame" : 0,
+  "mode" : "play",
+  "play_seconds" : 30,
+  "source_frames" : {
+    "first_pts_s" : 0.0080000000000000002,
+    "frame_dur_ms_max" : 54.667000000000002,
+    "frame_dur_ms_min" : 25.332999999999998,
+    "frame_dur_top" : [
+      "33.333ms×12850",
+      "41.333ms×2570",
+      "25.333ms×2570",
+      "54.667ms×9"
+    ],
+    "frames" : 18000,
+    "gop_frames_max" : 30,
+    "gop_frames_min" : 30,
+    "keyframes" : 600
+  },
+  "time_control_log" : [
+    "0.0s:waiting",
+    "0.001s:playing",
+    "30.131s:paused"
+  ],
+  "unexpected_delivered" : 0,
+  "wall_s_to_reach_end" : 30.131
+}

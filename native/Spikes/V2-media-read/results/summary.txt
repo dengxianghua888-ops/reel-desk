@@ -1,0 +1,40 @@
+machine=Apple M4 16GB macOS 27.2.1
+sample=/Volumes/硬盘/剪辑agent/.local-ci/fixtures/sprint-20261209/sample-4k-hlg-vfr-10min.mov
+lock_at=2026-12-10 04:23:09 +08
+probe_before_1=0.494ms 2026-12-10 04:23:09 +08
+disk_quiet_before=1
+timing_start=2026-12-10 04:23:09 +08
+load=2.69 2.29 2.30
+disk_tps_before=    0.00    0  0.00     0.00    0  0.00     0.00    0  0.00 
+timing_end=2026-12-10 04:26:11 +08
+probe_after=0.493ms 2026-12-10 04:26:11 +08
+end=2026-12-10 04:26:11 +08
+[ctx] decode-after.json: sequential decode 537.246 fps, first frame 146.378 ms 
+[ctx] decode-before.json: sequential decode 529.727 fps, first frame 154.868 ms 
+
+[1] open->first frame, cold (page cache evicted): median 458.1 ms, range 175.1-468 ms, n=3 
+[1] open->first frame, warm: median 170.2 ms, range 149.5-324.3 ms, n=3 
+[5] open-cold-1.json: read 1.83 MB to first frame, 1.83 MB incl. 2 s idle, of 1730 MB file (0.106%); file pages newly cached 0.00 MB; counter calibration 32 MB read -> 32 MB counted
+[5] open-cold-2.json: read 1.00 MB to first frame, 1.00 MB incl. 2 s idle, of 1730 MB file (0.058%); file pages newly cached 0.00 MB; counter calibration 32 MB read -> 32 MB counted
+[5] open-cold-3.json: read 1.00 MB to first frame, 1.00 MB incl. 2 s idle, of 1730 MB file (0.058%); file pages newly cached 0.00 MB; counter calibration 32 MB read -> 32 MB counted
+[5] open-warm-1.json: read 1.00 MB to first frame, 1.00 MB incl. 2 s idle, of 1730 MB file (0.058%); file pages newly cached 0.00 MB; counter calibration 32 MB read -> 32 MB counted
+[5] open-warm-2.json: read 1.00 MB to first frame, 1.00 MB incl. 2 s idle, of 1730 MB file (0.058%); file pages newly cached 0.00 MB; counter calibration 32 MB read -> 32 MB counted
+[5] open-warm-3.json: read 1.00 MB to first frame, 1.00 MB incl. 2 s idle, of 1730 MB file (0.058%); file pages newly cached 0.00 MB; counter calibration 32 MB read -> 32 MB counted
+
+[2] play-1.json: expected 897 delivered 897 dropped 0 unexpected 0 late>1f 0 | late p99 1.5 ms, max hiccup 129.7 ms, wall 30.13s | cut@11.01s exp 59 got 59 drop 0 hiccup 1.3ms; cut@20.02s exp 59 got 59 drop 0 hiccup 1.2ms
+[2] play-2.json: expected 897 delivered 897 dropped 0 unexpected 0 late>1f 0 | late p99 1.5 ms, max hiccup 140.5 ms, wall 30.14s | cut@11.01s exp 59 got 59 drop 0 hiccup 1.4ms; cut@20.02s exp 59 got 59 drop 0 hiccup 1.1ms
+[2] play-3.json: expected 897 delivered 897 dropped 0 unexpected 0 late>1f 0 | late p99 1.5 ms, max hiccup 129.9 ms, wall 30.13s | cut@11.01s exp 59 got 59 drop 0 hiccup 1.4ms; cut@20.02s exp 59 got 59 drop 0 hiccup 1.4ms
+
+[3] scrub-1.json | 匀速 2.4 倍（9.008→21.016 秒） | 精确到帧: new pictures/s 59.2 (per second [58, 60, 60, 59, 59], min 58), exact-frame/s 59.2, seeks 299/299 done, settle 0 ms
+[3] scrub-1.json | 匀速 2.4 倍（9.008→21.016 秒） | 落关键帧: new pictures/s 2.6 (per second [4, 2, 3, 2, 2], min 2), exact-frame/s 2.4, seeks 298/298 done, settle 0 ms
+[3] scrub-1.json | 匀速 2.4 倍（9.008→21.016 秒） | 解码器顺解（AVAssetReader）: new pictures/s 59.4 (per second [59, 60, 60, 59, 59], min 59), exact-frame/s 59.4, seeks 1/1 done, settle 0 ms
+[3] scrub-1.json | 来回快拖（0.5↔30.516 秒） | 精确到帧: new pictures/s 45.8 (per second [57, 57, 46, 34, 35], min 34), exact-frame/s 45.8, seeks 239/239 done, settle 29 ms
+[3] scrub-1.json | 来回快拖（0.5↔30.516 秒） | 落关键帧: new pictures/s 12.2 (per second [11, 17, 6, 16, 11], min 6), exact-frame/s 3.6, seeks 299/299 done, settle 0 ms
+[3] scrub-1.json | 来回快拖（0.5↔30.516 秒） | 解码器顺解（AVAssetReader）: new pictures/s 38.0 (per second [57, 60, 38, 17, 18], min 17), exact-frame/s 38.0, seeks 47/47 done, settle 77 ms
+[3] scrub-2.json | 匀速 2.4 倍（9.008→21.016 秒） | 精确到帧: new pictures/s 59.2 (per second [58, 60, 60, 59, 59], min 58), exact-frame/s 59.2, seeks 299/299 done, settle 0 ms
+[3] scrub-2.json | 匀速 2.4 倍（9.008→21.016 秒） | 落关键帧: new pictures/s 2.6 (per second [4, 2, 3, 2, 2], min 2), exact-frame/s 2.4, seeks 300/300 done, settle 0 ms
+[3] scrub-2.json | 匀速 2.4 倍（9.008→21.016 秒） | 解码器顺解（AVAssetReader）: new pictures/s 59.4 (per second [59, 60, 60, 59, 59], min 59), exact-frame/s 59.4, seeks 1/1 done, settle 0 ms
+[3] scrub-2.json | 来回快拖（0.5↔30.516 秒） | 精确到帧: new pictures/s 45.8 (per second [57, 54, 46, 35, 37], min 35), exact-frame/s 45.8, seeks 239/239 done, settle 28 ms
+[3] scrub-2.json | 来回快拖（0.5↔30.516 秒） | 落关键帧: new pictures/s 12.2 (per second [11, 17, 6, 16, 11], min 6), exact-frame/s 3.6, seeks 299/299 done, settle 0 ms
+[3] scrub-2.json | 来回快拖（0.5↔30.516 秒） | 解码器顺解（AVAssetReader）: new pictures/s 38.0 (per second [57, 60, 39, 17, 17], min 17), exact-frame/s 38.0, seeks 47/47 done, settle 72 ms
+

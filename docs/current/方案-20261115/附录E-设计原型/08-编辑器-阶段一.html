@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>编辑器（阶段一）· 剪辑 Agent 原型</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="editor.css">
+<style>
+  .ws { --assist: 300px; }
+  .ahead { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 12px; border-bottom: 1px solid var(--border); flex: none; }
+  .acts { padding: 6px 8px; display: flex; flex-direction: column; }
+  .arow { display: grid; grid-template-columns: 24px 1fr; gap: 8px; padding: 8px 6px; border-radius: 6px; align-items: start; }
+  .arow.hov { background: var(--accent); }
+  .av { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-strong); color: var(--muted-foreground); }
+  .arow .txt { font-size: 13px; line-height: 1.45; }
+  .arow .txt small { display: block; color: var(--subtle-foreground); font-size: 11.5px; margin-top: 2px; }
+  .detail { margin: 2px 0 6px 38px; font-size: 12px; color: var(--muted-foreground); line-height: 1.7; }
+  .note1 { margin: 8px 14px; font-size: 11.5px; color: var(--subtle-foreground); }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 顶栏：保存、撤销、导出各只有一处 -->
+  <div class="topbar">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <button class="btn btn-icon" title="返回作品"><svg class="i"><use href="#i-arrow-left"/></svg></button>
+    <span class="title">第 12 期｜为什么你的视频没人看完</span>
+    <span class="saved"><svg class="i i-14"><use href="#i-check"/></svg>已保存</span>
+    <button class="btn btn-icon" title="撤销：分割片段 ⌘Z"><svg class="i"><use href="#i-undo"/></svg></button>
+    <button class="btn btn-icon" title="重做 ⌘⇧Z"><svg class="i"><use href="#i-redo"/></svg></button>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost" style="background:var(--accent-strong);color:var(--foreground)"><svg class="i"><use href="#i-clock"/></svg>记录</button>
+            <button class="btn btn-primary"><svg class="i"><use href="#i-share"/></svg>导出</button>
+  </div>
+
+  <div class="ws">
+    <!-- 图标条 -->
+    <div class="rail">
+      <button class="btn btn-icon on" title="素材"><svg class="i i-20"><use href="#i-film"/></svg></button>
+            <button class="btn btn-icon" title="文字"><svg class="i i-20"><use href="#i-type"/></svg></button>
+      <button class="btn btn-icon" title="贴纸"><svg class="i i-20"><use href="#i-smile"/></svg></button>
+      <button class="btn btn-icon" title="音频"><svg class="i i-20"><use href="#i-music"/></svg></button>
+      <button class="btn btn-icon" title="字幕"><svg class="i i-20"><use href="#i-captions"/></svg></button>
+      <button class="btn btn-icon" title="效果"><svg class="i i-20"><use href="#i-sparkles"/></svg></button>
+    </div>
+
+    <!-- 左栏：素材 -->
+    <div class="left">
+      <div class="phead">素材<button class="btn btn-secondary"><svg class="i i-14"><use href="#i-plus"/></svg>导入</button></div>
+      <div class="pbody">
+        <div class="input"><svg class="i i-14 muted"><use href="#i-search"/></svg><span class="ph">搜索素材</span></div>
+        <span class="seg"><span class="on">全部</span><span>视频</span><span>音频</span><span>图片</span></span>
+        <div class="tiles">
+          <div class="tile"><div class="th frame"><span class="used-dot"></span><span class="d mono">8:41</span></div><div class="nm">口播-主机位.mov</div></div>
+          <div class="tile"><div class="th frame cool"><span class="d mono">8:43</span></div><div class="nm">口播-侧机位.mov</div></div>
+          <div class="tile"><div class="th frame broll"><span class="used-dot"></span><span class="d mono">0:24</span></div><div class="nm">街景.mp4</div></div>
+          <div class="tile"><div class="th frame screen"><span class="used-dot"></span></div><div class="nm">后台数据截图.png</div></div>
+          <div class="tile"><div class="th" style="background:#173b2c;display:flex;align-items:center;justify-content:center;color:var(--clip-audio-wave)"><svg class="i i-20"><use href="#i-audio-lines"/></svg><span class="d mono">2:30</span></div><div class="nm">轻快钢琴.mp3</div></div>
+          <div class="tile"><div class="th frame warm"><span class="d mono">3:12</span><span class="bar"><b style="width:64%"></b></span></div><div class="nm">第12期-补拍…最终版.mov</div></div>
+          <div class="tile"><div class="th frame"><div class="miss"><svg class="i"><use href="#i-alert"/></svg>找不到原文件<span style="color:var(--primary-text)">重新定位</span></div></div><div class="nm">片头素材.mov</div></div>
+          <div class="tile"><div class="th frame broll" style="filter:hue-rotate(160deg)"><span class="d mono">0:18</span></div><div class="nm">产品特写.mp4</div></div>
+        </div>
+        <div class="subtle" style="font-size:12px">导入中：第12期-补拍…最终版.mov 64%，还剩约 20 秒</div>
+      </div>
+    </div>
+
+    <!-- 预览 -->
+    <div class="preview">
+      <div class="stage">
+        <div class="shot frame"><div class="sub">其实大多数人做视频，第一步就错了</div></div>
+      </div>
+      <div class="transport">
+        <span class="tc"><b>00:01:23:15</b> <span>/ 00:08:41:02</span></span>
+        <div class="center">
+          <button class="btn btn-icon" title="上一帧 ←"><svg class="i"><use href="#i-step-back"/></svg></button>
+          <button class="btn btn-icon" title="播放 空格" style="color:var(--foreground)"><svg class="i"><use href="#i-play"/></svg></button>
+          <button class="btn btn-icon" title="下一帧 →"><svg class="i"><use href="#i-step-forward"/></svg></button>
+          <button class="btn btn-icon" title="循环"><svg class="i"><use href="#i-repeat"/></svg></button>
+        </div>
+        <button class="btn btn-ghost">适合窗口<svg class="i i-14"><use href="#i-chevron-down"/></svg></button>
+        <button class="btn btn-icon" title="全屏"><svg class="i"><use href="#i-maximize"/></svg></button>
+      </div>
+    </div>
+
+    <!-- 属性 -->
+    <div class="insp">
+      <div class="phead">片段<span class="badge" style="font-weight:500">视频</span></div>
+      <div class="sec" style="padding-top:10px">
+        <div style="font-size:12px" class="muted">口播-主机位.mov · 00:34–01:11 · 37 秒</div>
+      </div>
+      <div class="sec">
+        <h4><svg class="i i-14"><use href="#i-chevron-down"/></svg>变换</h4>
+        <div class="row"><label>位置</label><div class="pair"><div class="num"><small>X</small>0</div><div class="num"><small>Y</small>0</div></div><svg class="i kf"><use href="#i-diamond"/></svg></div>
+        <div class="row"><label>缩放</label><div class="num">100<small>%</small></div><svg class="i kf on"><use href="#i-diamond"/></svg></div>
+        <div class="row"><label>旋转</label><div class="num">0<small>°</small></div><svg class="i kf"><use href="#i-diamond"/></svg></div>
+      </div>
+      <div class="sec">
+        <h4><svg class="i i-14"><use href="#i-chevron-down"/></svg>外观</h4>
+        <div class="row"><label>不透明度</label><div class="slider"><div class="tr"><b style="width:100%"></b><i style="left:100%"></i></div><div class="num" style="width:54px">100<small>%</small></div></div><svg class="i kf"><use href="#i-diamond"/></svg></div>
+      </div>
+      <div class="sec">
+        <h4><svg class="i i-14"><use href="#i-chevron-down"/></svg>速度</h4>
+        <div class="row"><label>倍速</label><span class="seg"><span>0.5×</span><span class="on">1×</span><span>1.5×</span><span>2×</span></span><span></span></div>
+      </div>
+      <div class="sec">
+        <h4><svg class="i i-14"><use href="#i-chevron-down"/></svg>音量</h4>
+        <div class="row"><label>音量</label><div class="slider"><div class="tr"><b style="width:70%"></b><i style="left:70%"></i></div><div class="num" style="width:54px">0.0<small>dB</small></div></div><svg class="i kf"><use href="#i-diamond"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 时间线 -->
+    <div class="assist">
+      <div class="ahead"><svg class="i"><use href="#i-clock"/></svg><b>记录</b><span class="muted" style="font-size:12px">只读 · 只列你的操作</span>
+        <button class="btn btn-icon" style="margin-left:auto"><svg class="i"><use href="#i-x"/></svg></button></div>
+      <div class="acts">
+        <div class="arow"><span class="av"><svg class="i i-14"><use href="#i-user"/></svg></span>
+          <div class="txt">你：加模糊效果<small>画面 2 · 街景.mp4 · 刚刚</small></div></div>
+        <div class="arow hov"><span class="av"><svg class="i i-14"><use href="#i-user"/></svg></span>
+          <div class="txt">你：分割 ×3、删除 ×1<small>14:20–14:22 · 已展开明细</small></div></div>
+        <div class="detail">14:20 分割 画面 1 · 00:12.4<br>14:21 分割 画面 1 · 00:18.0<br>14:21 删除 画面 1 · 00:12.4–00:18.0<br>14:22 分割 字幕 · 00:31.2</div>
+        <div class="arow"><span class="av"><svg class="i i-14"><use href="#i-user"/></svg></span>
+          <div class="txt">你：加字幕 ×2<small>14:15</small></div></div>
+        <div class="arow"><span class="av"><svg class="i i-14"><use href="#i-user"/></svg></span>
+          <div class="txt">你：导入 3 个素材<small>14:02</small></div></div>
+        <div class="arow"><span class="av"><svg class="i i-14"><use href="#i-user"/></svg></span>
+          <div class="txt">你：新建作品<small>14:00</small></div></div>
+      </div>
+      <div class="note1">阶段一只读：没有 Agent、没有撤回和"查看当时"。阶段二起并入助手栏的"活动"。</div>
+    </div>
+
+    <div class="tl">
+      <div class="tbar">
+        <button class="btn btn-icon on" title="选择 V"><svg class="i"><use href="#i-pointer"/></svg></button>
+        <button class="btn btn-icon" title="剃刀 C"><svg class="i"><use href="#i-scissors"/></svg></button>
+        <button class="btn btn-icon" title="分割 S"><svg class="i"><use href="#i-split"/></svg></button>
+        <button class="btn btn-icon" title="删除 ⌫"><svg class="i"><use href="#i-trash"/></svg></button>
+        <button class="btn btn-icon" title="波纹删除 ⇧⌫"><svg class="i"><use href="#i-ripple-delete"/></svg></button>
+        <span class="sep"></span>
+        <button class="btn btn-icon on" title="波纹：开"><svg class="i"><use href="#i-waves"/></svg></button>
+        <button class="btn btn-icon on" title="吸附：开"><svg class="i"><use href="#i-magnet"/></svg></button>
+        <button class="btn btn-icon on" title="联动：开"><svg class="i"><use href="#i-link"/></svg></button>
+        <span class="sep"></span>
+        <button class="btn btn-icon" title="入点 I"><svg class="i"><use href="#i-bracket-in"/></svg></button>
+        <button class="btn btn-icon" title="出点 O"><svg class="i"><use href="#i-bracket-out"/></svg></button>
+        <button class="btn btn-icon" title="清除范围"><svg class="i"><use href="#i-eraser"/></svg></button>
+        <span class="sep"></span>
+        <button class="btn btn-icon on" title="原声波形"><svg class="i"><use href="#i-audio-lines"/></svg></button>
+        <div class="zoom"><svg class="i i-14"><use href="#i-zoom-out"/></svg><span class="tr"><i></i></span><svg class="i i-14"><use href="#i-zoom-in"/></svg></div>
+        <span class="spacer"></span>
+        <button class="btn btn-secondary"><svg class="i i-14"><use href="#i-command"/></svg>命令<span class="kbd">⌘K</span></button>
+      </div>
+      <div class="tracks" id="tracks">
+        <div class="ruler" id="ruler"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script>
+<script>
+const PX = 10.9, HEAD = 132;
+const ruler = document.getElementById('ruler');
+for (let s = 0; s <= 120; s += 10) {
+  const m = Math.floor(s / 60), r = s % 60;
+  ruler.insertAdjacentHTML('beforeend', `<span style="left:${s * PX}px">${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}</span>`);
+}
+const tracks = [
+  { name: '字幕', icon: 'captions', h: 30, clips: [[2,9,'其实大多数人做视频'],[9.5,17,'第一步就错了'],[18,27,'他们一上来就想怎么剪'],[28,36,'但真正决定完播率的'],[36.5,44,'是开头这三秒'],[45,55,'我举个例子'],[56,66,'上个月我做了一条视频'],[67,76,'前三秒只讲了一句话'],[77,88,'完播率翻了一倍'],[89,99,'为什么会这样？'],[100,110,'我们拆开来看'],[111,120,'第一，钩子要具体']], type: 't' },
+  { name: '画面 2', icon: 'image', h: 42, clips: [[40,49,'街景.mp4','broll'],[92,101,'后台数据截图.png','screen']], type: 'v' },
+  { name: '画面 1', icon: 'film', h: 54, clips: [[0,34,'口播-主机位.mov',''],[34,71,'口播-主机位.mov','',1],[71,121,'口播-主机位.mov','']], type: 'v' },
+  { name: '原声', icon: 'volume', h: 42, clips: [[0,34,'口播-主机位.mov',1],[34,71,'口播-主机位.mov',2],[71,121,'口播-主机位.mov',3]], type: 'a' },
+  { name: '音乐', icon: 'music', h: 34, clips: [[0,121,'轻快钢琴.mp3',7]], type: 'a', quiet: true },
+];
+const box = document.getElementById('tracks');
+tracks.forEach(t => {
+  let lane = '';
+  t.clips.forEach(c => {
+    const left = c[0] * PX, w = (c[1] - c[0]) * PX - 2;
+    if (t.type === 't') lane += `<div class="clip t" style="left:${left}px;width:${w}px"><span class="cn">${c[2]}</span></div>`;
+    if (t.type === 'v') {
+      let strip = '';
+      for (let k = 0; k < Math.ceil(w / 70); k++) strip += `<div class="frame ${c[3] || ''}"></div>`;
+      lane += `<div class="clip v${c[4] ? ' sel' : ''}" style="left:${left}px;width:${w}px"><span class="cn">${c[2]}</span><div class="strip">${strip}</div></div>`;
+    }
+    if (t.type === 'a') lane += `<div class="clip a" style="left:${left}px;width:${w}px${t.quiet ? ';opacity:.85' : ''}"><span class="cn">${c[2]}</span><div class="wave" data-seed="${c[3]}" ${t.quiet ? 'data-quiet="1"' : ''}></div></div>`;
+  });
+  box.insertAdjacentHTML('beforeend', `<div class="track" style="height:${t.h}px"><div class="th2"><svg class="i i-14"><use href="#i-${t.icon}"/></svg><span class="nm2">${t.name}</span><span class="ic"><svg class="i i-14"><use href="#i-eye"/></svg><svg class="i i-14"><use href="#i-lock"/></svg></span></div><div class="lane">${lane}</div></div>`);
+});
+document.querySelectorAll('.wave').forEach(w => { waveform(w, Number(w.dataset.seed)); if (w.dataset.quiet) w.style.transform = 'scaleY(.45)'; });
+box.insertAdjacentHTML('beforeend', `<div class="playhead" style="left:${HEAD + 83.5 * PX}px"></div>`);
+</script>
+</body>
+</html>

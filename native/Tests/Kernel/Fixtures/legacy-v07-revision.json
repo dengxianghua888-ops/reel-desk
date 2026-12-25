@@ -1,0 +1,262 @@
+{
+ "changeGroupId": "99f9bac2-86bb-41d4-9f02-8e82ece1a189",
+ "contentHash": "b2b53407117f6b12667538757f7e48a249de62954b8ff324b7e26822fc42f67e",
+ "createdAt": "2026-09-08T04:57:10.547Z",
+ "document": {
+  "assetBindings": {
+   "media-402d0294-b06a-447d-88f0-3cef88edc76d": {
+    "assetVersionId": "402d0294-b06a-447d-88f0-3cef88edc76d"
+   },
+   "media-4286ab8f-d30d-4a49-ba52-47e19dcf6e93": {
+    "assetVersionId": "4286ab8f-d30d-4a49-ba52-47e19dcf6e93"
+   }
+  },
+  "engineId": "opencut",
+  "engineSchemaVersion": 31,
+  "engineVersion": "cf5e79e",
+  "nativePayload": {
+   "currentSceneId": "9eb4295f-0dc1-462c-8719-2ccf23e0dfa2",
+   "metadata": {
+    "createdAt": "2026-09-08T04:57:05.191Z",
+    "duration": 1688000,
+    "id": "7f1a5f03-1e2c-457a-a611-8fbfb5292d89",
+    "name": "真实本地识别停顿候选 · 合成口播",
+    "updatedAt": "2026-09-08T04:57:05.191Z"
+   },
+   "scenes": [
+    {
+     "bookmarks": [],
+     "createdAt": "2026-09-08T04:57:05.191Z",
+     "id": "9eb4295f-0dc1-462c-8719-2ccf23e0dfa2",
+     "isMain": true,
+     "name": "主场景",
+     "tracks": {
+      "audio": [
+       {
+        "elements": [
+         {
+          "duration": 480000,
+          "id": "e87f2693-5a69-4319-b6a2-76ba5bcd08e2",
+          "mediaId": "media-4286ab8f-d30d-4a49-ba52-47e19dcf6e93",
+          "name": "music-220hz.wav",
+          "params": {
+           "muted": false,
+           "volume": 0
+          },
+          "sourceDuration": 480000,
+          "sourceType": "upload",
+          "startTime": 0,
+          "trimEnd": 0,
+          "trimStart": 0,
+          "type": "audio"
+         }
+        ],
+        "id": "1152922d-1c03-4026-866a-bb99b2250157",
+        "muted": false,
+        "name": "独立声音",
+        "type": "audio"
+       }
+      ],
+      "main": {
+       "elements": [
+        {
+         "duration": 688000,
+         "hidden": false,
+         "id": "ffd6e212-0127-41ef-8c03-66717152e333",
+         "isSourceAudioEnabled": true,
+         "mediaId": "media-402d0294-b06a-447d-88f0-3cef88edc76d",
+         "name": "pause-composite.mp4",
+         "params": {
+          "blendMode": "normal",
+          "muted": false,
+          "opacity": 1,
+          "transform.positionX": 0,
+          "transform.positionY": 0,
+          "transform.rotate": 0,
+          "transform.scaleX": 1,
+          "transform.scaleY": 1,
+          "volume": 0
+         },
+         "sourceDuration": 1872000,
+         "startTime": 0,
+         "trimEnd": 1184000,
+         "trimStart": 0,
+         "type": "video"
+        },
+        {
+         "duration": 1000000,
+         "hidden": false,
+         "id": "method-edit-25e71838-f4a1-447f-9bf4-e75b923495ce:1:new:1",
+         "isSourceAudioEnabled": true,
+         "mediaId": "media-402d0294-b06a-447d-88f0-3cef88edc76d",
+         "name": "pause-composite.mp4 · 后段 · 后段",
+         "params": {
+          "blendMode": "normal",
+          "muted": false,
+          "opacity": 1,
+          "transform.positionX": 0,
+          "transform.positionY": 0,
+          "transform.rotate": 0,
+          "transform.scaleX": 1,
+          "transform.scaleY": 1,
+          "volume": 0
+         },
+         "sourceDuration": 1872000,
+         "startTime": 688000,
+         "trimEnd": 0,
+         "trimStart": 872000,
+         "type": "video"
+        }
+       ],
+       "hidden": false,
+       "id": "127a65a0-b0e3-4452-9140-ade7380e7f0d",
+       "muted": false,
+       "name": "主画面",
+       "type": "video"
+      },
+      "overlay": [
+       {
+        "elements": [
+         {
+          "duration": 688000,
+          "hidden": false,
+          "id": "17ffa741-b3a1-4ed4-a1b2-dbbf506be537:0:new:1",
+          "name": "字幕",
+          "params": {
+           "background.color": "#10151d",
+           "background.cornerRadius": 6,
+           "background.enabled": true,
+           "background.offsetX": 0,
+           "background.offsetY": 0,
+           "background.paddingX": 18,
+           "background.paddingY": 12,
+           "blendMode": "normal",
+           "color": "#ffffff",
+           "content": "保留两遍表达；此字幕跨过待清理停顿",
+           "fontFamily": "Arial",
+           "fontSize": 5,
+           "fontStyle": "normal",
+           "fontWeight": "normal",
+           "letterSpacing": 0,
+           "lineHeight": 1.2,
+           "opacity": 1,
+           "textAlign": "center",
+           "textDecoration": "none",
+           "transform.positionX": 0,
+           "transform.positionY": 216,
+           "transform.rotate": 0,
+           "transform.scaleX": 1,
+           "transform.scaleY": 1
+          },
+          "startTime": 0,
+          "trimEnd": 0,
+          "trimStart": 0,
+          "type": "text"
+         },
+         {
+          "duration": 1000000,
+          "hidden": false,
+          "id": "method-edit-25e71838-f4a1-447f-9bf4-e75b923495ce:1:new:0",
+          "name": "字幕",
+          "params": {
+           "background.color": "#10151d",
+           "background.cornerRadius": 6,
+           "background.enabled": true,
+           "background.offsetX": 0,
+           "background.offsetY": 0,
+           "background.paddingX": 18,
+           "background.paddingY": 12,
+           "blendMode": "normal",
+           "color": "#ffffff",
+           "content": "保留两遍表达；此字幕跨过待清理停顿",
+           "fontFamily": "Arial",
+           "fontSize": 5,
+           "fontStyle": "normal",
+           "fontWeight": "normal",
+           "letterSpacing": 0,
+           "lineHeight": 1.2,
+           "opacity": 1,
+           "textAlign": "center",
+           "textDecoration": "none",
+           "transform.positionX": 0,
+           "transform.positionY": 216,
+           "transform.rotate": 0,
+           "transform.scaleX": 1,
+           "transform.scaleY": 1
+          },
+          "startTime": 688000,
+          "trimEnd": 0,
+          "trimStart": 0,
+          "type": "text"
+         }
+        ],
+        "hidden": false,
+        "id": "17ffa741-b3a1-4ed4-a1b2-dbbf506be537:0:new:0",
+        "name": "字幕",
+        "type": "text"
+       }
+      ]
+     },
+     "updatedAt": "2026-09-08T04:57:05.191Z"
+    }
+   ],
+   "settings": {
+    "background": {
+     "color": "#10151d",
+     "type": "color"
+    },
+    "canvasSize": {
+     "height": 720,
+     "width": 1280
+    },
+    "canvasSizeMode": "preset",
+    "fps": {
+     "denominator": 1,
+     "numerator": 30
+    }
+   },
+   "version": 31
+  },
+  "objectRelations": [
+   {
+    "elementId": "ffd6e212-0127-41ef-8c03-66717152e333",
+    "subtitleId": "17ffa741-b3a1-4ed4-a1b2-dbbf506be537:0:new:1",
+    "type": "subtitle-of"
+   },
+   {
+    "elementId": "method-edit-25e71838-f4a1-447f-9bf4-e75b923495ce:1:new:1",
+    "sourceElementId": "method-edit-25e71838-f4a1-447f-9bf4-e75b923495ce:0:new:1",
+    "sourceStartTicks": 872000,
+    "type": "split-from"
+   },
+   {
+    "elementId": "method-edit-25e71838-f4a1-447f-9bf4-e75b923495ce:1:new:1",
+    "subtitleId": "method-edit-25e71838-f4a1-447f-9bf4-e75b923495ce:1:new:0",
+    "type": "subtitle-of"
+   }
+  ],
+  "renderProfile": {
+   "audioBitrate": 192000,
+   "audioSampleRate": 44100,
+   "audioTiming": "aac-calibrated-edit-list-v1",
+   "fit": "contain",
+   "fps": 30,
+   "height": 720,
+   "id": "opencut-720p-v2",
+   "width": 1280
+  },
+  "schemaVersion": 2
+ },
+ "documentRef": "6bdd49390ebadca6be9d2deafc47b3b98e66c85f14d4128c7536dc1d3001f5e7",
+ "id": "6184faa8-f3e7-4ac4-b34d-8e75fc6bd74d",
+ "namespace": "review",
+ "normalizerVersion": 1,
+ "parentRevisionId": "abed46cb-664c-41f6-a0ba-1ae9513bb712",
+ "projectId": "project-3addbd3d-774f-4479-87c3-a1d4af82f4ee",
+ "sequence": 3,
+ "updatedAt": "2026-09-08T04:57:10.550Z",
+ "verificationState": "verified",
+ "verifiedAt": "2026-09-08T04:57:10.550Z",
+ "workId": "70e74dc6-dae6-4529-9105-780faa915fba",
+ "workspaceId": "fdc7bd47-20bc-4dcb-ad12-6ad5ca5825d3"
+}
