@@ -1,0 +1,8 @@
+{
+  "decode_fps" : 529.72699999999998,
+  "file" : "sample-4k-hlg-vfr-10min.mov",
+  "first_frame_ms" : 154.86799999999999,
+  "frames" : 300,
+  "mode" : "decode",
+  "reader_status" : 1
+}

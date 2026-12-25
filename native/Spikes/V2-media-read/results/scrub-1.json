@@ -1,0 +1,150 @@
+{
+  "cuts" : [
+    {
+      "comp_at_s" : 0,
+      "in_after_keyframe_ms" : 425.33300000000003,
+      "src_in_s" : 60.454999999999998,
+      "src_out_s" : 71.462999999999994
+    },
+    {
+      "comp_at_s" : 11.007999999999999,
+      "in_after_keyframe_ms" : 558.66700000000003,
+      "src_in_s" : 300.673,
+      "src_out_s" : 309.68099999999998
+    },
+    {
+      "comp_at_s" : 20.015999999999998,
+      "in_after_keyframe_ms" : 358.66699999999997,
+      "src_in_s" : 480.53699999999998,
+      "src_out_s" : 491.53699999999998
+    }
+  ],
+  "drag_seconds" : 5,
+  "file" : "sample-4k-hlg-vfr-10min.mov",
+  "mode" : "scrub",
+  "requests_per_s" : 60,
+  "runs" : [
+    {
+      "drag" : "匀速 2.4 倍（9.008→21.016 秒）",
+      "exact_frame_pictures_per_s" : 59.200000000000003,
+      "new_pictures" : 296,
+      "new_pictures_per_s" : 59.200000000000003,
+      "new_pictures_per_s_each" : [
+        58,
+        60,
+        60,
+        59,
+        59
+      ],
+      "new_pictures_per_s_min" : 58,
+      "requests" : 300,
+      "seek" : "精确到帧",
+      "seeks_cancelled" : 0,
+      "seeks_completed" : 299,
+      "seeks_started" : 299,
+      "settle_after_release_ms" : 0.053999999999999999
+    },
+    {
+      "drag" : "匀速 2.4 倍（9.008→21.016 秒）",
+      "exact_frame_pictures_per_s" : 2.3999999999999999,
+      "new_pictures" : 13,
+      "new_pictures_per_s" : 2.6000000000000001,
+      "new_pictures_per_s_each" : [
+        4,
+        2,
+        3,
+        2,
+        2
+      ],
+      "new_pictures_per_s_min" : 2,
+      "requests" : 300,
+      "seek" : "落关键帧",
+      "seeks_cancelled" : 0,
+      "seeks_completed" : 298,
+      "seeks_started" : 298,
+      "settle_after_release_ms" : 0.010999999999999999
+    },
+    {
+      "drag" : "匀速 2.4 倍（9.008→21.016 秒）",
+      "exact_frame_pictures_per_s" : 59.399999999999999,
+      "frames_decoded" : 359,
+      "new_pictures" : 297,
+      "new_pictures_per_s" : 59.399999999999999,
+      "new_pictures_per_s_each" : [
+        59,
+        60,
+        60,
+        59,
+        59
+      ],
+      "new_pictures_per_s_min" : 59,
+      "reader_restarts" : 1,
+      "requests" : 300,
+      "seek" : "解码器顺解（AVAssetReader）",
+      "seeks_completed" : 1,
+      "seeks_started" : 1,
+      "settle_after_release_ms" : 0.0040000000000000001
+    },
+    {
+      "drag" : "来回快拖（0.5↔30.516 秒）",
+      "exact_frame_pictures_per_s" : 45.799999999999997,
+      "new_pictures" : 229,
+      "new_pictures_per_s" : 45.799999999999997,
+      "new_pictures_per_s_each" : [
+        57,
+        57,
+        46,
+        34,
+        35
+      ],
+      "new_pictures_per_s_min" : 34,
+      "requests" : 300,
+      "seek" : "精确到帧",
+      "seeks_cancelled" : 0,
+      "seeks_completed" : 239,
+      "seeks_started" : 239,
+      "settle_after_release_ms" : 29.484999999999999
+    },
+    {
+      "drag" : "来回快拖（0.5↔30.516 秒）",
+      "exact_frame_pictures_per_s" : 3.6000000000000001,
+      "new_pictures" : 61,
+      "new_pictures_per_s" : 12.199999999999999,
+      "new_pictures_per_s_each" : [
+        11,
+        17,
+        6,
+        16,
+        11
+      ],
+      "new_pictures_per_s_min" : 6,
+      "requests" : 300,
+      "seek" : "落关键帧",
+      "seeks_cancelled" : 0,
+      "seeks_completed" : 299,
+      "seeks_started" : 299,
+      "settle_after_release_ms" : 0.033000000000000002
+    },
+    {
+      "drag" : "来回快拖（0.5↔30.516 秒）",
+      "exact_frame_pictures_per_s" : 38,
+      "frames_decoded" : 948,
+      "new_pictures" : 190,
+      "new_pictures_per_s" : 38,
+      "new_pictures_per_s_each" : [
+        57,
+        60,
+        38,
+        17,
+        18
+      ],
+      "new_pictures_per_s_min" : 17,
+      "reader_restarts" : 47,
+      "requests" : 300,
+      "seek" : "解码器顺解（AVAssetReader）",
+      "seeks_completed" : 47,
+      "seeks_started" : 47,
+      "settle_after_release_ms" : 77.043000000000006
+    }
+  ]
+}

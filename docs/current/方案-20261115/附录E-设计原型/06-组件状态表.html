@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>组件状态表 · 剪辑 Agent 原型</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { overflow: visible; height: auto; }
+  .page { padding: 28px 36px 36px; width: 1440px; }
+  h1 { font-size: 22px; font-weight: 600; }
+  .lead { color: var(--muted-foreground); margin: 6px 0 22px; font-size: 13px; }
+  .sec { border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--panel); padding: 14px 16px 16px; margin-bottom: 14px; }
+  .sec h2 { font-size: 14px; font-weight: 600; display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+  .sec h2 small { color: var(--subtle-foreground); font-weight: 400; font-size: 12px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-start; }
+  .cell { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .cell > .cap { font-size: 11px; color: var(--subtle-foreground); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .btn.hover { background: var(--accent); color: var(--foreground); }
+  .btn-primary.hover { background: var(--primary-hover); }
+  .btn.press { transform: scale(0.97); }
+  .btn.focus { box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 12px; background: var(--card);
+    border: 1px solid var(--border-strong); font-size: 12px; color: var(--muted-foreground); white-space: nowrap; }
+  .pill i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+  .saved { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted-foreground); }
+  .chip.stale { border-color: rgba(245,158,11,.6); color: var(--warning-text); background: rgba(245,158,11,.10); }
+  .chip.gone { border-color: rgba(239,68,68,.6); color: var(--destructive-text); background: rgba(239,68,68,.10); text-decoration: line-through; }
+  .lane { position: relative; width: 150px; height: 44px; background: #121212; border-radius: 4px; }
+  .clip { position: absolute; left: 8px; right: 8px; top: 4px; bottom: 4px; border-radius: 3px; background: var(--clip-video);
+    border: 1px solid var(--clip-video-edge); overflow: hidden; }
+  .clip .n { position: absolute; left: 5px; top: 2px; font-size: 10.5px; color: rgba(255,255,255,.85); }
+  .clip.hov { filter: brightness(1.18); }
+  .clip.sel { box-shadow: inset 0 0 0 2px var(--playhead); }
+  .clip.drag { opacity: .8; box-shadow: 0 8px 18px rgba(0,0,0,.5), inset 0 0 0 2px var(--playhead); transform: translate(6px, -3px); }
+  .clip.lock { background: repeating-linear-gradient(135deg, #2a2a2a 0 4px, #222 4px 8px); border-color: #3a3a3a; }
+  .clip.miss { background: repeating-linear-gradient(135deg, rgba(245,158,11,.35) 0 4px, rgba(245,158,11,.1) 4px 8px); border-color: var(--warning); }
+  .clip .del { position: absolute; left: 30%; width: 35%; top: 0; bottom: 0; border-left: 1px solid var(--agent); border-right: 1px solid var(--agent);
+    background: repeating-linear-gradient(135deg, rgba(139,92,246,.55) 0 4px, rgba(139,92,246,.12) 4px 8px); }
+  .clip.add { background: transparent; border: 1.5px dashed var(--agent); }
+  .clip .dot { position: absolute; right: 4px; top: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--agent); }
+  .clip.stale { border: 1.5px dashed var(--warning); }
+  .clip.work { box-shadow: inset 0 0 0 1.5px var(--agent); }
+  .clip .ai { position: absolute; left: 4px; bottom: 3px; font-size: 9.5px; padding: 0 3px; border-radius: 2px; background: rgba(0,0,0,.55); color: #fff; }
+  .task { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted-foreground); background: var(--card);
+    border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; white-space: nowrap; }
+  .word { font-size: 14px; padding: 1px 2px; border-radius: 3px; }
+  .w-play { background: rgba(255,255,255,.12); }
+  .w-sel { background: rgba(37,99,235,.35); }
+  .w-del { color: var(--subtle-foreground); text-decoration: line-through; }
+  .w-prop { color: var(--agent-text); text-decoration: line-through; text-decoration-color: var(--agent); text-decoration-thickness: 2px; }
+  .w-low { text-decoration: underline dashed var(--subtle-foreground); text-underline-offset: 3px; }
+  .num { height: 24px; min-width: 110px; border-radius: 4px; background: var(--card); border: 1px solid var(--border); display: inline-flex; align-items: center;
+    padding: 0 6px; gap: 6px; font-family: var(--font-mono); font-size: 12px; }
+  .num.drag { border-color: var(--ring); cursor: ew-resize; }
+  .num small { color: var(--subtle-foreground); font-family: var(--font-sans); }
+  .actor { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+  .av { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-strong); color: var(--muted-foreground); }
+  .av.ag { background: var(--agent-muted); color: var(--agent-text); }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>组件状态表（节选）</h1>
+  <div class="lead">组件目录的样子：每个组件的每个状态都列出来，每次构建自动截图对比。编号对应 11 组件规范。</div>
+
+  <div class="sec"><h2>按钮<small>第 4 节 · 6 种变体 × 6 种状态（节选）</small></h2>
+    <div class="grid">
+      <div class="cell"><span class="cap">主要 · 默认</span><button class="btn btn-primary">导出</button></div>
+      <div class="cell"><span class="cap">主要 · 悬停</span><button class="btn btn-primary hover">导出</button></div>
+      <div class="cell"><span class="cap">主要 · 按下</span><button class="btn btn-primary press">导出</button></div>
+      <div class="cell"><span class="cap">主要 · 焦点</span><button class="btn btn-primary focus">导出</button></div>
+      <div class="cell"><span class="cap">主要 · 加载中</span><button class="btn btn-primary" disabled><svg class="i i-14"><use href="#i-loader"/></svg>导出中</button></div>
+      <div class="cell"><span class="cap">次要</span><button class="btn btn-secondary">导入</button></div>
+      <div class="cell"><span class="cap">幽灵</span><button class="btn btn-ghost">活动</button></div>
+      <div class="cell"><span class="cap">Agent（只用于采用建议）</span><button class="btn btn-agent">采用全部</button></div>
+      <div class="cell"><span class="cap">危险</span><button class="btn" style="background:var(--destructive);color:#fff">删除 3 个片段</button></div>
+      <div class="cell"><span class="cap">图标 · 开</span><button class="btn btn-icon on"><svg class="i"><use href="#i-magnet"/></svg></button></div>
+      <div class="cell"><span class="cap">图标 · 关</span><button class="btn btn-icon"><svg class="i"><use href="#i-magnet"/></svg></button></div>
+      <div class="cell"><span class="cap">不可用</span><button class="btn btn-secondary" disabled>重做</button></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="sec"><h2>S2 保存状态</h2>
+      <div class="grid">
+        <div class="cell"><span class="cap">已保存</span><span class="saved"><svg class="i i-14" style="color:var(--success-text)"><use href="#i-check"/></svg>已保存</span></div>
+        <div class="cell"><span class="cap">正在保存（超过 300ms 才显示）</span><span class="saved"><svg class="i i-14"><use href="#i-loader"/></svg>正在保存…</span></div>
+        <div class="cell"><span class="cap">保存失败</span><span class="saved" style="color:var(--destructive-text)"><svg class="i i-14"><use href="#i-alert"/></svg>保存失败 · 重试</span></div>
+      </div>
+    </div>
+    <div class="sec"><h2>S5 外接 Agent 状态</h2>
+      <div class="grid">
+        <div class="cell"><span class="cap">未连接</span><span class="pill"><i style="background:#6b6b6b"></i>未连接 Agent</span></div>
+        <div class="cell"><span class="cap">已连接</span><span class="pill"><i style="background:var(--success)"></i>Claude Code 已连接</span></div>
+        <div class="cell"><span class="cap">正在操作</span><span class="pill" style="border-color:var(--agent-border);color:var(--agent-text);background:var(--agent-muted)"><i style="background:var(--agent)"></i>Claude Code 正在操作</span></div>
+        <div class="cell"><span class="cap">已暂停</span><span class="pill"><i style="background:var(--warning)"></i>Claude Code 已暂停</span></div>
+        <div class="cell"><span class="cap">连接中断</span><span class="pill" style="color:var(--destructive-text)"><i style="background:var(--destructive)"></i>连接中断</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>E7 片段<small>15 种状态中的 12 种（多选、裁切中、轨道隐藏未列）</small></h2>
+    <div class="grid">
+      <div class="cell"><span class="cap">默认</span><div class="lane"><div class="clip"><span class="n">口播.mov</span></div></div></div>
+      <div class="cell"><span class="cap">悬停</span><div class="lane"><div class="clip hov"><span class="n">口播.mov</span></div></div></div>
+      <div class="cell"><span class="cap">选中</span><div class="lane"><div class="clip sel"><span class="n">口播.mov</span></div></div></div>
+      <div class="cell"><span class="cap">拖动中</span><div class="lane"><div class="clip drag"><span class="n">口播.mov</span></div></div></div>
+      <div class="cell"><span class="cap">轨道锁定</span><div class="lane"><div class="clip lock"><span class="n">口播.mov</span></div></div></div>
+      <div class="cell"><span class="cap">原文件丢失</span><div class="lane"><div class="clip miss"><span class="n">⚠ 口播.mov</span></div></div></div>
+      <div class="cell"><span class="cap">建议删除</span><div class="lane"><div class="clip"><span class="n">口播.mov</span><span class="del"></span></div></div></div>
+      <div class="cell"><span class="cap">建议新增</span><div class="lane"><div class="clip add"><span class="n" style="color:var(--agent-text)">建议插入</span></div></div></div>
+      <div class="cell"><span class="cap">建议修改</span><div class="lane"><div class="clip"><span class="n">口播.mov</span><span class="dot"></span></div></div></div>
+      <div class="cell"><span class="cap">建议过期</span><div class="lane"><div class="clip stale"><span class="n">口播.mov</span></div></div></div>
+      <div class="cell"><span class="cap">Agent 在处理</span><div class="lane"><div class="clip work"><span class="n">口播.mov</span></div></div></div>
+      <div class="cell"><span class="cap">AI 生成</span><div class="lane"><div class="clip" style="background:#3a4a6a"><span class="n">补镜头</span><span class="ai">AI</span></div></div></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="sec"><h2>A1 引用标签</h2>
+      <div class="grid">
+        <div class="cell"><span class="cap">素材 · 草稿中</span><span class="chip"><svg class="i"><use href="#i-film"/></svg>口播-主机位.mov<svg class="i"><use href="#i-x"/></svg></span></div>
+        <div class="cell"><span class="cap">片段 · 已发送</span><span class="chip"><svg class="i"><use href="#i-film"/></svg>V1 00:12–00:18</span></div>
+        <div class="cell"><span class="cap">句子</span><span class="chip"><svg class="i"><use href="#i-quote"/></svg>"其实大多数人做视频…"</span></div>
+        <div class="cell"><span class="cap">画面</span><span class="chip"><svg class="i"><use href="#i-image"/></svg>画面 00:01:23:15</span></div>
+        <div class="cell"><span class="cap">过期</span><span class="chip stale"><svg class="i"><use href="#i-film"/></svg>V1 00:12–00:18</span></div>
+        <div class="cell"><span class="cap">已删除</span><span class="chip gone"><svg class="i"><use href="#i-film"/></svg>V1 00:40–00:49</span></div>
+      </div>
+    </div>
+    <div class="sec"><h2>A5 任务行</h2>
+      <div class="grid">
+        <div class="cell"><span class="task"><svg class="i i-14"><use href="#i-clock"/></svg>排队中，前面还有 1 个</span></div>
+        <div class="cell"><span class="task"><svg class="i i-14"><use href="#i-loader"/></svg>读文字稿</span></div>
+        <div class="cell"><span class="task" style="color:var(--warning-text)">? 等你回答</span></div>
+        <div class="cell"><span class="task" style="color:var(--success-text)"><svg class="i i-14"><use href="#i-check"/></svg>已完成 · 48 秒 · ¥0.32</span></div>
+        <div class="cell"><span class="task" style="color:var(--destructive-text)"><svg class="i i-14"><use href="#i-x"/></svg>失败 · 重试</span></div>
+        <div class="cell"><span class="task">已取消</span></div>
+        <div class="cell"><span class="task" style="color:var(--warning-text)"><svg class="i i-14"><use href="#i-alert"/></svg>结果未知 · 查看当前状态</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="sec"><h2>A6 建议卡状态 · A11 活动状态</h2>
+      <div class="grid">
+        <span class="badge badge-agent">待审阅</span>
+        <span class="badge badge-warning">部分过期</span>
+        <span class="badge badge-warning">全部过期</span>
+        <span class="badge"><svg class="i i-14"><use href="#i-loader"/></svg>采用中</span>
+        <span class="badge badge-success">已采用</span>
+        <span class="badge badge-success">部分采用</span>
+        <span class="badge">已拒绝</span>
+        <span class="badge">已撤回</span>
+        <span class="badge badge-agent">自动采用</span>
+        <span class="badge" style="background:rgba(239,68,68,.14);color:var(--destructive-text)">采用失败</span>
+        <span class="badge badge-warning">结果未知</span>
+      </div>
+    </div>
+    <div class="sec"><h2>A20 验证徽标 · A25 执行者标识</h2>
+      <div class="grid">
+        <span class="badge">未验证</span>
+        <span class="badge badge-primary">本机验证</span>
+        <span class="badge badge-success">盲选胜出 3 次</span>
+        <span class="sep" style="height:20px"></span>
+        <span class="actor"><span class="av"><svg class="i i-14"><use href="#i-user"/></svg></span>你</span>
+        <span class="actor"><span class="av ag"><svg class="i i-14"><use href="#i-sparkles"/></svg></span>口播剪辑助手</span>
+        <span class="actor"><span class="av ag"><svg class="i i-14"><use href="#i-plug"/></svg></span>Claude Code</span>
+        <span class="actor"><span class="av ag"><svg class="i i-14"><use href="#i-book"/></svg></span>口播精剪</span>
+        <span class="actor"><span class="av"><svg class="i i-14"><use href="#i-settings"/></svg></span>系统</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="sec"><h2>E15 文字稿的词</h2>
+      <div class="grid">
+        <div class="cell"><span class="cap">正在播放</span><span class="word w-play">其实</span></div>
+        <div class="cell"><span class="cap">选中</span><span class="word w-sel">大多数人</span></div>
+        <div class="cell"><span class="cap">已删除</span><span class="word w-del">嗯，那个</span></div>
+        <div class="cell"><span class="cap">建议删除</span><span class="word w-prop">我们先，我们先看</span></div>
+        <div class="cell"><span class="cap">保护项</span><span class="word"><svg class="i i-14" style="vertical-align:-2px;color:var(--agent-text)"><use href="#i-lock"/></svg>不是</span></div>
+        <div class="cell"><span class="cap">识别没把握</span><span class="word w-low">完播率</span></div>
+      </div>
+    </div>
+    <div class="sec"><h2>E13 拖动数值框</h2>
+      <div class="grid">
+        <div class="cell"><span class="cap">默认</span><span class="num">100<small>%</small></span></div>
+        <div class="cell"><span class="cap">拖动中</span><span class="num drag">112<small>%</small></span></div>
+        <div class="cell"><span class="cap">多选且值不同</span><span class="num" style="color:var(--muted-foreground)">不同</span></div>
+        <div class="cell"><span class="cap">有 Agent 建议</span><span class="num">0.0 → <b style="color:var(--agent-text);font-weight:500">-2.0</b><small>dB</small></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body>
+</html>

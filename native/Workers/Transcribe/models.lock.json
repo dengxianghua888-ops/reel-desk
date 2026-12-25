@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "whisper": {
+    "repository": "mlx-community/whisper-turbo",
+    "revision": "ec8e501925a1e2e85b082740a208c37ff6c4f59a",
+    "files": [
+      "config.json",
+      "weights.npz"
+    ],
+    "precision": "float16"
+  },
+  "vad": {
+    "repository": "snakers4/silero-vad",
+    "revision": "be95df9152c0d7618fa1edfeb296fc3dae32376f",
+    "path": "src/silero_vad/data/silero_vad.onnx"
+  },
+  "parameters": {
+    "sampleRate": 16000,
+    "temperature": 0,
+    "wordTimestamps": true,
+    "language": "zh",
+    "conditionOnPreviousText": false,
+    "vadThreshold": 0.5,
+    "vadNegativeThreshold": 0.35,
+    "vadMinSpeechMs": 250,
+    "vadMinSilenceMs": 300,
+    "vadPadMs": 30,
+    "speechCoverageMinimum": 0.6,
+    "maximumUncoveredSpeechMs": 1000,
+    "missingSpeechRepairLimit": 8
+  },
+  "sources": [
+    "https://github.com/ml-explore/mlx-examples/tree/main/whisper",
+    "https://huggingface.co/mlx-community/whisper-turbo",
+    "https://github.com/snakers4/silero-vad"
+  ],
+  "analysisVersion": "v07-2"
+}

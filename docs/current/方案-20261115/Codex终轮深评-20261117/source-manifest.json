@@ -1,0 +1,265 @@
+{
+  "repository": "dengxianghua888-ops/jianji-agent-claude-review",
+  "ref": "c7727ea66c81f6ec407a76e291f5add5ce390c82",
+  "files": [
+    {
+      "path": "claude-review/方案-20261115/00-总览.md",
+      "blob": "64227365a66e585251b8cf9f5c9c637feb2abd8f",
+      "sha256": "ff2ad97e38e4b0a660412eff903de83a7afad08cc84de27af1323e2446d81e1a",
+      "bytes": 16818,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/00-%E6%80%BB%E8%A7%88.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/01-调研报告.md",
+      "blob": "5fe36a2ddfd26d1b766607b0c8c11d6c119982a0",
+      "sha256": "1932464524e77fc20ac0d1c075121a6fd96725e5750afedcdad6596ef1a9ff89",
+      "bytes": 22072,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/01-%E8%B0%83%E7%A0%94%E6%8A%A5%E5%91%8A.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/02-产品方案.md",
+      "blob": "83e9366c938f76bcb311b0e31834aaee363781d2",
+      "sha256": "c58d9a413885e74b2af4e855bde3a49a293fe9018c9869a6dc82b41f8aef313f",
+      "bytes": 25084,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/02-%E4%BA%A7%E5%93%81%E6%96%B9%E6%A1%88.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/03-规范方案.md",
+      "blob": "3298c0c2eb1a49a6f57a88769fe2aee0e4c5c621",
+      "sha256": "09ca128932b7608bd0e3e1cf22cb5af02b94d1e3e697c317dfa4cd351473d091",
+      "bytes": 26014,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/03-%E8%A7%84%E8%8C%83%E6%96%B9%E6%A1%88.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/04-架构方案.md",
+      "blob": "be25e9a15b12a72ab2d42d5ac496f5c904b25793",
+      "sha256": "ce3e3b0a54ffc40dbdac5b427d94f310beaf34e9dd9fc004203ddbc60c56a0fc",
+      "bytes": 21574,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/04-%E6%9E%B6%E6%9E%84%E6%96%B9%E6%A1%88.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/05-技术方案.md",
+      "blob": "ac9f02303185b63f9c03d108cdfc85225983b144",
+      "sha256": "7b1345d79aab4e655fed2696322bec2dd6d4442dec689f24190d43632947d3d1",
+      "bytes": 40207,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/05-%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/06-推进执行计划.md",
+      "blob": "f6918eca3889ba816859272dd547afc232a00f84",
+      "sha256": "fc5ddd13b06764370c4a29ec5ae5271c324fa797bd51df4bff3ff4dd514800d9",
+      "bytes": 40570,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/06-%E6%8E%A8%E8%BF%9B%E6%89%A7%E8%A1%8C%E8%AE%A1%E5%88%92.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/07-补充事项.md",
+      "blob": "c22c254a21bdae7638bd74452edb0053cc85c205",
+      "sha256": "f51fa73b1ce70b243629942161904bd47e01eafbfefce75abebc0590c5aacaec",
+      "bytes": 16714,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/07-%E8%A1%A5%E5%85%85%E4%BA%8B%E9%A1%B9.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/08-调研资料库梳理.md",
+      "blob": "d9fec2c3d657db0e8f5013202524e543698fb4de",
+      "sha256": "e5ba8eeb17d69f3ef13b86a2b93840248005dcbe346e062adf6f87988c1efd62",
+      "bytes": 33831,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/08-%E8%B0%83%E7%A0%94%E8%B5%84%E6%96%99%E5%BA%93%E6%A2%B3%E7%90%86.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/09-交互深度评审.md",
+      "blob": "f661f57c338e0b9acaf5bd58a9c7af861b6d79b6",
+      "sha256": "15c8a191d50d6308803d62af81bde7633c8ba36c19114b6c224f177a38df7f39",
+      "bytes": 12185,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/09-%E4%BA%A4%E4%BA%92%E6%B7%B1%E5%BA%A6%E8%AF%84%E5%AE%A1.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/10-交互与UI设计规范.md",
+      "blob": "e05bdb3d113a0d30e2f3ed404532fe0207566765",
+      "sha256": "8ce46619585dcb6b8b490aab89dd5dd292de439dabbe0d095b06f479a8d63738",
+      "bytes": 52650,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/10-%E4%BA%A4%E4%BA%92%E4%B8%8EUI%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/11-组件规范.md",
+      "blob": "be51971b511ab06e8f267a46ede964d66f3a6729",
+      "sha256": "6592e7ba82089faf95e4ccdfe8b7dbeb22be1fa445918cc52e4f7716f7c44a29",
+      "bytes": 47848,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/11-%E7%BB%84%E4%BB%B6%E8%A7%84%E8%8C%83.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/12-全量复核与前期准备.md",
+      "blob": "ac2303cb9bdbbdbf552759934355b7e1b952c760",
+      "sha256": "845973a69f07b2902533aa55694f89cd7a4c6f99b0dfe569e9cfe8e17f97d0f5",
+      "bytes": 12539,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/12-%E5%85%A8%E9%87%8F%E5%A4%8D%E6%A0%B8%E4%B8%8E%E5%89%8D%E6%9C%9F%E5%87%86%E5%A4%87.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/13-Codex评审的采纳与修订.md",
+      "blob": "e58f1237ff3abbf64a5fbc059cd70d5e475e3e53",
+      "sha256": "2be3f7b13d9a9f562144c76e31634692768370bee55bdd8a155c03ea23c21301",
+      "bytes": 13701,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/13-Codex%E8%AF%84%E5%AE%A1%E7%9A%84%E9%87%87%E7%BA%B3%E4%B8%8E%E4%BF%AE%E8%AE%A2.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录A-命令清单初稿.md",
+      "blob": "d42c3a2b424ad24edfaa95f352157271aecf4ae1",
+      "sha256": "d8d187f4aafab38e7e7774170f8617566c9f6fb9150ebbd22afdcd7ac9d266f1",
+      "bytes": 7182,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95A-%E5%91%BD%E4%BB%A4%E6%B8%85%E5%8D%95%E5%88%9D%E7%A8%BF.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录B-阶段零启动稿.md",
+      "blob": "aeccfbad5959749f1870314e11359e24f0d9161f",
+      "sha256": "14cef63c538bf413b532cc15c6e061493e510d1b909dc2ba8532fa9606090ed3",
+      "bytes": 14533,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95B-%E9%98%B6%E6%AE%B5%E9%9B%B6%E5%90%AF%E5%8A%A8%E7%A8%BF.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录C-资料库补齐任务稿.md",
+      "blob": "5bfe473e16185b410f2079a3717cb156873c61bd",
+      "sha256": "150b2fe7992050f09208a498b3ffed618b6de4e04caf8e362b6b01f947f30767",
+      "bytes": 8107,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95C-%E8%B5%84%E6%96%99%E5%BA%93%E8%A1%A5%E9%BD%90%E4%BB%BB%E5%8A%A1%E7%A8%BF.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录D-影述接入对照表.md",
+      "blob": "8384412211ac39b558f27976a9645890fb2cab73",
+      "sha256": "74a681443ee9349b57058cff29372575055a5550b09931a45d3eaabb7169d4ce",
+      "bytes": 9652,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95D-%E5%BD%B1%E8%BF%B0%E6%8E%A5%E5%85%A5%E5%AF%B9%E7%85%A7%E8%A1%A8.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/01-首页.html",
+      "blob": "54d191921a45ec952ef29d53b774f6ad0392486f",
+      "sha256": "fa137bfdd3c2ae2953f965af685f5653409742c4a65e24bbd17d28a38aece4c9",
+      "bytes": 6888,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/01-%E9%A6%96%E9%A1%B5.html"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/01-首页.png",
+      "blob": "d8aee34ceab21d7b8174b5df6a85b4ccd9b5ce43",
+      "sha256": "0d0fe579a74210cfdb082c99a9601af6ba4580d002312aeddb7b839b75bd3e1c",
+      "bytes": 871951,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/01-%E9%A6%96%E9%A1%B5.png"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/02-编辑器.html",
+      "blob": "0e843c886e3e6ccca1f83c01eeb9aa0712fd855a",
+      "sha256": "c1a4a2a1b5f5cd02d3e54836ccff8f46b465215083dea999213db0d6e9f4f1e0",
+      "bytes": 12195,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/02-%E7%BC%96%E8%BE%91%E5%99%A8.html"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/02-编辑器.png",
+      "blob": "3aaa04d244988ab2156c323e26a8717c0efc7f23",
+      "sha256": "81605cdaa1c0ec6ddcd5e39c09a82f6a07ca050d0e165905d03f58f713b76800",
+      "bytes": 1057038,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/02-%E7%BC%96%E8%BE%91%E5%99%A8.png"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/03-编辑器-审阅建议.html",
+      "blob": "29155cf88141aa700c29c53a1d1f3047cbd32569",
+      "sha256": "a1a253fb13edb98caa4fc41f776de8489fbd9fdf1730e77f35b54b5c697f29d8",
+      "bytes": 17636,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/03-%E7%BC%96%E8%BE%91%E5%99%A8-%E5%AE%A1%E9%98%85%E5%BB%BA%E8%AE%AE.html"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/03-编辑器-审阅建议.png",
+      "blob": "cbfd93a7cba0a5988bd9b7757179b41d355473b8",
+      "sha256": "1ad7ecc2bc96109cd52861914ec70766b7229032520424dd15a15a175e2ce714",
+      "bytes": 1076375,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/03-%E7%BC%96%E8%BE%91%E5%99%A8-%E5%AE%A1%E9%98%85%E5%BB%BA%E8%AE%AE.png"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/04-两版盲选.html",
+      "blob": "6f0f0a46ec630d84b81e6c6d7052d3e449dcd159",
+      "sha256": "5d01869e852b5ee978e8ad33102d1221e3825e0d00329c6ef506f78b54bd179e",
+      "bytes": 6548,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/04-%E4%B8%A4%E7%89%88%E7%9B%B2%E9%80%89.html"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/04-两版盲选.png",
+      "blob": "81f0bb0f43d64eb212af589f66297ae5a7b21b34",
+      "sha256": "915239ea764afb1ad6acf5b0d21d0da3c69af7ffcb2f498478da8c7bea35dd13",
+      "bytes": 679828,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/04-%E4%B8%A4%E7%89%88%E7%9B%B2%E9%80%89.png"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/05-Agent正在操作.html",
+      "blob": "82c00a7fdf7df8e8f3ac50ae5781c9fc9ef53ee3",
+      "sha256": "f92d9e0ede2c9817dfb83dbb458cf214ff68e22e2ccaec4fcc53582a9189d664",
+      "bytes": 14581,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/05-Agent%E6%AD%A3%E5%9C%A8%E6%93%8D%E4%BD%9C.html"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/05-Agent正在操作.png",
+      "blob": "1562111fe22e95e576cc6b51dba40f4d91e9edd3",
+      "sha256": "3cdb4771d34fd885a3d5c2b7c672cb681edad3b76bc66306c764c6e5682f8b3e",
+      "bytes": 830335,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/05-Agent%E6%AD%A3%E5%9C%A8%E6%93%8D%E4%BD%9C.png"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/06-组件状态表.html",
+      "blob": "23d989f8f901aa2f93f484aa96d98fc19c7e7b58",
+      "sha256": "01c5050d2408dd461a61b7091ea09db9c7a9e4e04b64686297166b45293c2c0c",
+      "bytes": 16486,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/06-%E7%BB%84%E4%BB%B6%E7%8A%B6%E6%80%81%E8%A1%A8.html"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/06-组件状态表.png",
+      "blob": "d74661600b02cced77a742d3fd9297c8661291f3",
+      "sha256": "89cbf9a7acc00e4acc343e8659fe49e47f993548f724a065ef1d82d9c8dde561",
+      "bytes": 430132,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/06-%E7%BB%84%E4%BB%B6%E7%8A%B6%E6%80%81%E8%A1%A8.png"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/07-库.html",
+      "blob": "5fcc8c8b8a89890a51f9be34677317875a322733",
+      "sha256": "ba629ad69121522db68d1027c1c0e03197122a616b66a67e5a179dee8022e93a",
+      "bytes": 9061,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/07-%E5%BA%93.html"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/07-库.png",
+      "blob": "9fb96dd312556ae1f1a94c1ac5d4d5a374e68629",
+      "sha256": "c1974762aaed5c79519006a1c13ed6e7517d144b9d21c7e26583e83527fcfa7e",
+      "bytes": 390863,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/07-%E5%BA%93.png"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/README.md",
+      "blob": "44a558c9e73c69c4cb3556d1bf7ccb27a5e8b0cb",
+      "sha256": "a1d0e13b978556e47167b1919d1a66825414edd57726d21af93ae43f9dd4177f",
+      "bytes": 2995,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/README.md"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/editor.css",
+      "blob": "064ad14f913f5a91cfa9d9b4f697c064b8f99e01",
+      "sha256": "8b43fe0f0841405a18961ff737f26723f67f72f0ebbd1b2b49f7e06947a6e972",
+      "bytes": 11058,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/editor.css"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/icons.js",
+      "blob": "2cd2df2d4953aa85c69d56968c045e94f0185528",
+      "sha256": "18fc7fc3d2fa99c2f9c9ac3550690da270b8ae19ca762faff4a5b0a2d7e6e2b8",
+      "bytes": 9130,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/icons.js"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录E-设计原型/tokens.css",
+      "blob": "61158173b01313f065be2c30adab3a68f0c0132c",
+      "sha256": "fc248ac7ede9c2ec4ac8c86adf840c0423245d3d5c37d3b601dcccc2c5f647a9",
+      "bytes": 7947,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95E-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%9E%8B/tokens.css"
+    },
+    {
+      "path": "claude-review/方案-20261115/附录F-资料库第二轮任务稿.md",
+      "blob": "5160150f3b4c42eb7cb86a341377a3a9d783e62e",
+      "sha256": "71a66bde00db9e327c185a7d92557541fe390182db5d75575fd888a39377a4e5",
+      "bytes": 3664,
+      "source_url": "https://github.com/dengxianghua888-ops/jianji-agent-claude-review/blob/c7727ea66c81f6ec407a76e291f5add5ce390c82/claude-review/%E6%96%B9%E6%A1%88-20261115/%E9%99%84%E5%BD%95F-%E8%B5%84%E6%96%99%E5%BA%93%E7%AC%AC%E4%BA%8C%E8%BD%AE%E4%BB%BB%E5%8A%A1%E7%A8%BF.md"
+    }
+  ]
+}

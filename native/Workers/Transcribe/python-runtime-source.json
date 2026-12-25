@@ -1,0 +1,32 @@
+{
+  "copiedAt": "2026-09-08T05:43:40.578Z",
+  "source": {
+    "version": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+    "versionShort": "3.12.14",
+    "prefix": "/Users/d-work/.cache/codex-runtimes/codex-primary-runtime/dependencies/python",
+    "executable": "/Users/d-work/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "platform": "darwin",
+    "machine": "arm64"
+  },
+  "localPrefix": "local-analysis/python-runtime",
+  "version": "3.12.14",
+  "architecture": "arm64",
+  "pythonSHA256": "ac60cfe0268614638d0ffa35f3b0284fc7b3a11482723793455e17eeb278509e",
+  "licenseSHA256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+  "license": "python-LICENSE.txt",
+  "distribution": "Existing local standalone CPython; copied without contacting a network or modifying its source.",
+  "localizedSymlinks": [
+    {
+      "path": "lib/pkgconfig/python3-embed.pc",
+      "target": "python-3.12-embed.pc"
+    },
+    {
+      "path": "lib/pkgconfig/python3.pc",
+      "target": "python-3.12.pc"
+    },
+    {
+      "path": "share/man/man1/python3.1",
+      "target": "python3.12.1"
+    }
+  ]
+}

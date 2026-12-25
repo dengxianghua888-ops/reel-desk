@@ -1,0 +1,141 @@
+{
+  "checked_date": "2026-11-17",
+  "library_head": "2f11c2f33f8bfadce9e1742d9a11fbe4da762233",
+  "reel_scribe_head": "288521b9cf05997764581b4de21458a05a2d0b27",
+  "scope": "Selected reference texts read for plan review; no new product or provider runs.",
+  "files": [
+    {
+      "repository": "dengxianghua888-ops/editing-agent-research-library",
+      "ref": "2f11c2f33f8bfadce9e1742d9a11fbe4da762233",
+      "path": "library-sync/followups/20261117-appendix-c/README.md",
+      "git_blob": "7b6ad0661d1eaafaa1b4ef132becc6cf1a517a64",
+      "source_url": "https://github.com/dengxianghua888-ops/editing-agent-research-library/blob/2f11c2f33f8bfadce9e1742d9a11fbe4da762233/library-sync/followups/20261117-appendix-c/README.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/editing-agent-research-library",
+      "ref": "2f11c2f33f8bfadce9e1742d9a11fbe4da762233",
+      "path": "library-sync/followups/20261117-appendix-c/capcut-interactions.md",
+      "git_blob": "5e42b095b84a35449989c01350f44499480b929a",
+      "source_url": "https://github.com/dengxianghua888-ops/editing-agent-research-library/blob/2f11c2f33f8bfadce9e1742d9a11fbe4da762233/library-sync/followups/20261117-appendix-c/capcut-interactions.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/editing-agent-research-library",
+      "ref": "2f11c2f33f8bfadce9e1742d9a11fbe4da762233",
+      "path": "library-sync/followups/20261117-appendix-c/chatcut-interactions.md",
+      "git_blob": "efa472dda582a9c3647e0ac65ae41179ff5e00b5",
+      "source_url": "https://github.com/dengxianghua888-ops/editing-agent-research-library/blob/2f11c2f33f8bfadce9e1742d9a11fbe4da762233/library-sync/followups/20261117-appendix-c/chatcut-interactions.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/editing-agent-research-library",
+      "ref": "2f11c2f33f8bfadce9e1742d9a11fbe4da762233",
+      "path": "library-sync/followups/20261117-appendix-c/chinese-asr.md",
+      "git_blob": "cdae989b88cec15d42caafe81ef190973388c1fa",
+      "source_url": "https://github.com/dengxianghua888-ops/editing-agent-research-library/blob/2f11c2f33f8bfadce9e1742d9a11fbe4da762233/library-sync/followups/20261117-appendix-c/chinese-asr.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/editing-agent-research-library",
+      "ref": "2f11c2f33f8bfadce9e1742d9a11fbe4da762233",
+      "path": "library-sync/followups/20261117-appendix-c/generation-services.md",
+      "git_blob": "766aa8d74a8b58f722bf7cb7d10ad453570213b4",
+      "source_url": "https://github.com/dengxianghua888-ops/editing-agent-research-library/blob/2f11c2f33f8bfadce9e1742d9a11fbe4da762233/library-sync/followups/20261117-appendix-c/generation-services.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/editing-agent-research-library",
+      "ref": "2f11c2f33f8bfadce9e1742d9a11fbe4da762233",
+      "path": "library-sync/followups/20261117-appendix-c/jianying-11-8-interactions.md",
+      "git_blob": "ba2360885079b2c622b08d6d6c4902695ffda504",
+      "source_url": "https://github.com/dengxianghua888-ops/editing-agent-research-library/blob/2f11c2f33f8bfadce9e1742d9a11fbe4da762233/library-sync/followups/20261117-appendix-c/jianying-11-8-interactions.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/editing-agent-research-library",
+      "ref": "2f11c2f33f8bfadce9e1742d9a11fbe4da762233",
+      "path": "library-sync/followups/20261117-appendix-c/visual-style-sources.md",
+      "git_blob": "dea1bf6c33687f36565ec2db4ffb256d3dd94bef",
+      "source_url": "https://github.com/dengxianghua888-ops/editing-agent-research-library/blob/2f11c2f33f8bfadce9e1742d9a11fbe4da762233/library-sync/followups/20261117-appendix-c/visual-style-sources.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/editing-agent-research-library",
+      "ref": "2f11c2f33f8bfadce9e1742d9a11fbe4da762233",
+      "path": "DECISIONS.md",
+      "git_blob": "716fd0d8ea938eed2584c46359ad1f83974b40ea",
+      "source_url": "https://github.com/dengxianghua888-ops/editing-agent-research-library/blob/2f11c2f33f8bfadce9e1742d9a11fbe4da762233/DECISIONS.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/editing-agent-research-library",
+      "ref": "2f11c2f33f8bfadce9e1742d9a11fbe4da762233",
+      "path": "library-sync/release-text/README.md",
+      "git_blob": "28e03bd3c19818ce8d727af2f849fad1b117379b",
+      "source_url": "https://github.com/dengxianghua888-ops/editing-agent-research-library/blob/2f11c2f33f8bfadce9e1742d9a11fbe4da762233/library-sync/release-text/README.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/editing-agent-research-library",
+      "ref": "2f11c2f33f8bfadce9e1742d9a11fbe4da762233",
+      "path": "reports/cutvoke-main-remediation-20261116.md",
+      "git_blob": "982013f2b8db5924373603301d6c64e5a7a35317",
+      "source_url": "https://github.com/dengxianghua888-ops/editing-agent-research-library/blob/2f11c2f33f8bfadce9e1742d9a11fbe4da762233/reports/cutvoke-main-remediation-20261116.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/editing-agent-research-library",
+      "ref": "2f11c2f33f8bfadce9e1742d9a11fbe4da762233",
+      "path": "reports/weftcut-classic-runtime-20261116.md",
+      "git_blob": "19d1bb934c56e2e1c023abeca7d4139145dffcd6",
+      "source_url": "https://github.com/dengxianghua888-ops/editing-agent-research-library/blob/2f11c2f33f8bfadce9e1742d9a11fbe4da762233/reports/weftcut-classic-runtime-20261116.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/editing-agent-research-library",
+      "ref": "2f11c2f33f8bfadce9e1742d9a11fbe4da762233",
+      "path": "reports/chatcut-0915-deep.md",
+      "git_blob": "e5eff55d6913ec51ccaed5c1c516c1e2259cb51c",
+      "source_url": "https://github.com/dengxianghua888-ops/editing-agent-research-library/blob/2f11c2f33f8bfadce9e1742d9a11fbe4da762233/reports/chatcut-0915-deep.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/editing-agent-research-library",
+      "ref": "2f11c2f33f8bfadce9e1742d9a11fbe4da762233",
+      "path": "library-sync/release-text/reel-scribe-evidence-index.md",
+      "git_blob": "aa16b29eaded422c76d8d6b3ab0629efc56db03e",
+      "source_url": "https://github.com/dengxianghua888-ops/editing-agent-research-library/blob/2f11c2f33f8bfadce9e1742d9a11fbe4da762233/library-sync/release-text/reel-scribe-evidence-index.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/reel-scribe",
+      "ref": "1ee48aec5a4baea99c870e25b1ef053e6a2c79f4",
+      "path": "contracts/result-preview-contract.md",
+      "git_blob": "4662e0b30bd12181473beaaa21fbd73799ef8ab2",
+      "also_verified_at": "288521b9cf05997764581b4de21458a05a2d0b27",
+      "source_url": "https://github.com/dengxianghua888-ops/reel-scribe/blob/1ee48aec5a4baea99c870e25b1ef053e6a2c79f4/contracts/result-preview-contract.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/reel-scribe",
+      "ref": "1ee48aec5a4baea99c870e25b1ef053e6a2c79f4",
+      "path": "contracts/revision-impact-contract.md",
+      "git_blob": "122a2422c9793af05bc86e39e4ac7fcb7c64e810",
+      "also_verified_at": "288521b9cf05997764581b4de21458a05a2d0b27",
+      "source_url": "https://github.com/dengxianghua888-ops/reel-scribe/blob/1ee48aec5a4baea99c870e25b1ef053e6a2c79f4/contracts/revision-impact-contract.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/reel-scribe",
+      "ref": "1ee48aec5a4baea99c870e25b1ef053e6a2c79f4",
+      "path": "contracts/shared-timeline-contract.md",
+      "git_blob": "df9cd08e85e247aef09a503624e974a15ba1cdc0",
+      "also_verified_at": "288521b9cf05997764581b4de21458a05a2d0b27",
+      "source_url": "https://github.com/dengxianghua888-ops/reel-scribe/blob/1ee48aec5a4baea99c870e25b1ef053e6a2c79f4/contracts/shared-timeline-contract.md"
+    },
+    {
+      "repository": "dengxianghua888-ops/reel-scribe",
+      "ref": "1ee48aec5a4baea99c870e25b1ef053e6a2c79f4",
+      "path": "LICENSES.md",
+      "git_blob": "f4b17f5cc20190ef5001ff7057c372048ab44bb9",
+      "also_verified_at": "288521b9cf05997764581b4de21458a05a2d0b27",
+      "source_url": "https://github.com/dengxianghua888-ops/reel-scribe/blob/1ee48aec5a4baea99c870e25b1ef053e6a2c79f4/LICENSES.md"
+    }
+  ],
+  "public_sources": [
+    {
+      "url": "https://registry.npmjs.org/opencut-wasm/0.2.10",
+      "scope": "Version metadata declaration only; no binary download or reconstruction verified"
+    },
+    {
+      "url": "https://www.ffmpeg.org/legal.html",
+      "scope": "Official licensing facts; no product legal conclusion"
+    }
+  ]
+}

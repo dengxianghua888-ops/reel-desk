@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>两版盲选 · 剪辑 Agent 原型</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .topbar { height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 84px; background: var(--panel);
+    border-bottom: 1px solid var(--border); position: relative; }
+  .lights { position: absolute; left: 16px; top: 15px; display: flex; gap: 8px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; background: #3a3a3a; display: block; }
+  .spacer { flex: 1; }
+  .dots { display: inline-flex; gap: 4px; margin-left: 6px; }
+  .dots i { width: 18px; height: 4px; border-radius: 2px; background: var(--border-strong); display: block; }
+  .dots i.done { background: var(--success); }
+  .dots i.now { background: var(--foreground); }
+  .main { height: calc(100% - 44px); padding: 24px 48px 28px; display: flex; flex-direction: column; gap: 18px; }
+  .players { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pl .lab { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .pl .lab b { font-size: 16px; font-weight: 600; }
+  .pl .lab .btn { margin-left: auto; }
+  .vid { aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); position: relative; }
+  .vid.listen { outline: 2px solid var(--foreground); outline-offset: 2px; }
+  .vid .sub { position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; z-index: 3; color: #fff; font-size: 17px; font-weight: 600; text-shadow: 0 2px 6px rgba(0,0,0,.8); }
+  .pl .info { margin-top: 6px; color: var(--muted-foreground); font-size: 12px; }
+  .bar { display: flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 8px 12px; }
+  .scrub { flex: 1; height: 28px; position: relative; display: flex; align-items: center; }
+  .scrub .tr { position: absolute; left: 0; right: 0; height: 4px; border-radius: 2px; background: var(--border-strong); }
+  .scrub .loop { position: absolute; left: 30%; width: 22%; height: 18px; border-radius: 4px; background: rgba(37,99,235,.18); border: 1px solid rgba(96,165,250,.6); }
+  .scrub .done { position: absolute; left: 0; width: 37%; height: 4px; border-radius: 2px; background: var(--foreground); }
+  .scrub .knob { position: absolute; left: 37%; width: 12px; height: 12px; border-radius: 50%; background: #fff; transform: translateX(-50%); }
+  .tc { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .pl .info { display: flex; align-items: center; gap: 10px; }
+  .mini { flex: 0 0 160px; height: 4px; border-radius: 2px; background: var(--border-strong); position: relative; overflow: hidden; }
+  .mini i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--foreground); display: block; }
+  .seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--r-md, 6px); overflow: hidden; font-size: 12px; }
+  .seg span { padding: 6px 12px; color: var(--muted-foreground); }
+  .seg span.on { background: var(--accent-strong); color: var(--foreground); }
+  .q { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .q h2 { font-size: 20px; font-weight: 600; }
+  .choices { display: flex; gap: 12px; }
+  .gate { font-size: 12px; color: var(--success-text, #4ade80); margin: -4px 0 12px; }
+  .choice { height: 44px; padding: 0 22px; border-radius: var(--r-lg); border: 1px solid var(--border-strong); background: var(--card);
+    display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; }
+  .choice.on { border-color: var(--primary); background: rgba(37,99,235,.16); color: var(--primary-text); box-shadow: 0 0 0 1px var(--primary); }
+  .reason { width: 720px; border: 1px solid var(--border-strong); border-radius: var(--r-lg); background: var(--card); padding: 10px 12px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .reason .lbl { color: var(--muted-foreground); font-size: 12px; white-space: nowrap; }
+  .foot { display: flex; align-items: center; gap: 12px; width: 720px; }
+  .foot .note { color: var(--subtle-foreground); font-size: 12px; flex: 1; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="lights"><i></i><i></i><i></i></div>
+  <b>两版盲选</b>
+  <span class="muted" style="font-size:12px">素材：第 9 期 03:00–05:00（2 分钟）</span>
+  <span class="spacer"></span>
+  <span class="muted" style="font-size:12px">本周第 2 / 5 组</span>
+  <span class="dots"><i class="done"></i><i class="now"></i><i></i><i></i><i></i></span>
+  <button class="btn btn-ghost">稍后再做</button>
+</div>
+
+<div class="main">
+  <div class="players">
+    <div class="pl">
+      <div class="lab"><b>第一版</b><span class="kbd">1</span>
+        <button class="btn btn-secondary"><svg class="i i-14"><use href="#i-headphones"/></svg>只听这一版</button></div>
+      <div class="vid frame warm"><div class="sub">我们先看一个例子</div></div>
+      <div class="info"><span class="tc">00:18.4 <span class="subtle">/ 00:23.0</span></span><span class="mini"><i style="width:80%"></i></span><span>这一段 · 全片 1 分 48 秒</span></div>
+    </div>
+    <div class="pl">
+      <div class="lab"><b>第二版</b><span class="kbd">2</span>
+        <button class="btn btn-secondary" style="background:var(--accent-strong);color:var(--foreground)"><svg class="i i-14"><use href="#i-headphones"/></svg>正在听这一版</button></div>
+      <div class="vid frame warm listen"><div class="sub">我们先看一个例子</div></div>
+      <div class="info"><span class="tc">00:18.4 <span class="subtle">/ 00:25.2</span></span><span class="mini"><i style="width:73%"></i></span><span>这一段 · 全片 1 分 56 秒</span></div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <button class="btn btn-icon" style="color:var(--foreground)"><svg class="i"><use href="#i-pause"/></svg></button>
+    <span class="seg"><span class="on">比较同一段 · 原素材 00:36–01:01</span><span>各自完整播放</span></span>
+    <span class="muted" style="font-size:12px;flex:1">两版按同一段原素材各自计时；先播完的停在最后一帧，两版都播完后一起重播</span>
+    <button class="btn btn-secondary" style="background:var(--accent-strong)"><svg class="i i-14"><use href="#i-repeat"/></svg>重播这一段</button>
+  </div>
+
+  <div class="q">
+    <h2>哪一版更好？</h2>
+    <div class="gate">两版都已过硬门：关键语义、保护项、没有吞字、素材完整</div>
+    <div class="choices">
+      <span class="choice">第一版更好<span class="kbd">1</span></span>
+      <span class="choice on">第二版更好<span class="kbd">2</span></span>
+      <span class="choice">差不多<span class="kbd">3</span></span>
+      <span class="choice">都不能用<span class="kbd">4</span></span>
+    </div>
+    <div class="reason"><span class="lbl">一句理由</span><span>第一版把我讲完案例后的停顿也删了，听着太赶</span></div>
+    <div class="foot">
+      <span class="note">提交后才揭晓两版分别是什么，写到具体版本（方法或风格卡、模型、目标、素材编号）。"都不能用"不算任何一方胜出。</span>
+      <button class="btn btn-primary btn-md">提交并揭晓</button>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body>
+</html>

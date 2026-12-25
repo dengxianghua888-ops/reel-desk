@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>库 · 剪辑 Agent 原型</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .topbar { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 84px; background: var(--panel); border-bottom: 1px solid var(--border); position: relative; }
+  .lights { position: absolute; left: 16px; top: 15px; display: flex; gap: 8px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; background: #3a3a3a; display: block; }
+  .spacer { flex: 1; }
+  .wrap { display: grid; grid-template-columns: 1fr 400px; height: calc(100% - 44px); }
+  .main { padding: 18px 28px; overflow: hidden; }
+  .tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--border); height: 38px; align-items: stretch; margin-bottom: 14px; }
+  .tabs span { display: flex; align-items: center; gap: 6px; color: var(--muted-foreground); border-bottom: 2px solid transparent; font-size: 14px; }
+  .tabs span.on { color: var(--foreground); border-bottom-color: var(--foreground); }
+  .tabs small { color: var(--subtle-foreground); font-size: 12px; }
+  .filters { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tag { height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid var(--border-strong); display: inline-flex; align-items: center; font-size: 12px; color: var(--muted-foreground); }
+  .tag.on { background: var(--foreground); color: #111; border-color: var(--foreground); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { border: 1px solid var(--border); background: var(--panel); border-radius: var(--r-lg); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .card.sel { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+  .card h3 { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .card h3 .badge { margin-left: auto; }
+  .card .fit { font-size: 12.5px; color: var(--muted-foreground); line-height: 1.5; min-height: 38px; }
+  .card .chk { font-size: 12px; color: var(--subtle-foreground); line-height: 1.5; }
+  .card .chk b { color: var(--muted-foreground); font-weight: 500; }
+  .card .foot { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+  .card .src { font-size: 11.5px; color: var(--subtle-foreground); margin-right: auto; }
+  .detail { border-left: 1px solid var(--border); background: var(--panel); padding: 18px 20px; overflow: hidden; display: flex; flex-direction: column; gap: 12px; }
+  .detail h2 { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .kv { display: grid; grid-template-columns: 72px 1fr; gap: 6px 10px; font-size: 13px; line-height: 1.55; }
+  .kv dt { color: var(--subtle-foreground); }
+  .kv dd { color: var(--foreground); }
+  .anti { color: var(--destructive-text); }
+  .hist { font-size: 12px; color: var(--muted-foreground); border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="lights"><i></i><i></i><i></i></div>
+  <button class="btn btn-icon"><svg class="i"><use href="#i-arrow-left"/></svg></button>
+  <b>库</b>
+  <span class="spacer"></span>
+  <div class="input" style="width:240px"><svg class="i i-14 muted"><use href="#i-search"/></svg><span class="ph">搜索方法、风格、助手</span></div>
+  <button class="btn btn-secondary btn-md"><svg class="i"><use href="#i-folder-open"/></svg>导入创作包</button>
+</div>
+<div class="wrap">
+  <div class="main">
+    <div class="tabs">
+      <span>方法<small>17</small></span><span class="on">剪辑风格<small>580</small></span><span>视觉风格<small>6</small></span><span>助手<small>4</small></span><span>模板<small>0</small></span>
+    </div>
+    <div class="filters">
+      <span class="tag">全部类型</span><span class="tag on">口播</span><span class="tag">访谈</span><span class="tag">课程会议</span><span class="tag">Vlog</span><span class="tag">音乐混剪</span><span class="tag">带货种草</span><span class="tag">更多</span>
+      <span class="sep" style="margin:0 4px"></span>
+      <span class="seg"><span class="on">全部</span><span>已验证</span><span>未验证</span></span>
+    </div>
+    <div class="grid">
+      <div class="card sel">
+        <h3>忠实轻剪<span class="badge badge-success">盲选胜出 3 次</span></h3>
+        <div class="fit">说话者本来表达就成立，只需去口误和重复；不能承担大幅缩时</div>
+        <div class="chk"><b>效果检查</b> 盲读前后稿含义一致，接点不吞字</div>
+        <div class="foot"><span class="src">影述 · 口播</span><button class="btn btn-secondary">试用</button><button class="btn btn-ghost">启用</button></div>
+      </div>
+      <div class="card">
+        <h3>紧凑观点<span class="badge badge-primary">本机验证</span></h3>
+        <div class="fit">观点明确、需要压缩时长；删去铺垫，保留论据和例子</div>
+        <div class="chk"><b>效果检查</b> 每个观点仍有一个论据支撑</div>
+        <div class="foot"><span class="src">影述 · 口播</span><button class="btn btn-secondary">试用</button><button class="btn btn-ghost">启用</button></div>
+      </div>
+      <div class="card">
+        <h3>问答式<span class="badge">未验证</span></h3>
+        <div class="fit">内容本身是回答一串问题；按问题重排顺序，每段先抛问题</div>
+        <div class="chk"><b>效果检查</b> 每个问题都有回答，回答不跨段</div>
+        <div class="foot"><span class="src">影述 · 口播</span><button class="btn btn-secondary">试用</button><button class="btn btn-ghost">启用</button></div>
+      </div>
+      <div class="card">
+        <h3>经验叙事<span class="badge">未验证</span></h3>
+        <div class="fit">讲自己的经历；保留转折处的停顿和情绪，不删"我当时"</div>
+        <div class="chk"><b>效果检查</b> 时间顺序清楚，转折前有停顿</div>
+        <div class="foot"><span class="src">影述 · 口播</span><button class="btn btn-secondary">试用</button><button class="btn btn-ghost">启用</button></div>
+      </div>
+      <div class="card">
+        <h3>逐步教学<span class="badge">未验证</span></h3>
+        <div class="fit">讲操作步骤；每步之间留一拍，步骤编号和画面对齐</div>
+        <div class="chk"><b>效果检查</b> 跟着做不会漏步骤</div>
+        <div class="foot"><span class="src">影述 · 口播</span><button class="btn btn-secondary">试用</button><button class="btn btn-ghost">启用</button></div>
+      </div>
+      <div class="card">
+        <h3>犀利论证<span class="badge">未验证</span></h3>
+        <div class="fit">反驳常见误解；结论前置，删去自我修正，保留限定条件</div>
+        <div class="chk"><b>效果检查</b> 限定条件没有被删掉</div>
+        <div class="foot"><span class="src">影述 · 口播</span><button class="btn btn-secondary">试用</button><button class="btn btn-ghost">启用</button></div>
+      </div>
+    </div>
+    <div class="subtle" style="font-size:12px;margin-top:14px">口播类共 21 张。来源和许可审查没通过的卡片不出现在库里（附录 D 第 6 节）。</div>
+  </div>
+  <div class="detail">
+    <h2>忠实轻剪<span class="badge badge-success">盲选胜出 3 次</span></h2>
+    <div class="muted" style="font-size:12px">剪辑风格 · 口播 · 版本 1.2 · 来源：影述（原创综合，已过来源审查）</div>
+    <dl class="kv">
+      <dt>适用</dt><dd>说话者本来表达就成立，只需去口误和重复；不能承担大幅缩时</dd>
+      <dt>取舍</dt><dd>删独立的填充词和放弃的残句，保留有语气的"嗯"、重复强调和情绪停顿</dd>
+      <dt>顺序</dt><dd>按原顺序，完整起承转合不动</dd>
+      <dt>声音</dt><dd>原声为主，默认不加音效和音乐</dd>
+      <dt>节奏</dt><dd>保留自然气口，修接点优先于加速</dd>
+      <dt>字幕</dt><dd>忠实逐字，不把口语改成书面语</dd>
+      <dt>反例</dt><dd class="anti">按词表删掉所有"然后""其实"；把思考停顿当故障</dd>
+      <dt>效果检查</dt><dd>盲读前后稿含义一致，听接点不吞字，人物性格仍可辨认</dd>
+    </dl>
+    <div style="display:flex;gap:8px"><button class="btn btn-primary btn-md">在当前作品上试用</button><button class="btn btn-secondary btn-md">设为本作品风格</button></div>
+    <div class="hist">
+      <b style="color:var(--foreground);font-weight:500">验证记录</b>
+      <span>11-20 · 第 9 期 03:00–05:00 · 胜出 ·"停顿保留得自然"</span>
+      <span>11-21 · 第 8 期 01:10–02:40 · 胜出 ·"没把犹豫删掉，像我本人"</span>
+      <span>11-22 · 访谈片段 · 胜出 ·"接点听不出来"</span>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body>
+</html>
