@@ -37,6 +37,12 @@ def fingerprint(path):
     return digest.hexdigest(), Path(path).stat().st_mtime_ns
 
 
+def transcription_setup(folder):
+    """transcription.json 的内容：转写环境四样东西的绝对路径，和在设置里选这个文件夹写下的一样。"""
+    return {key: str(Path(folder) / part) for key, part in
+            (("python", "venv/bin/python"), ("models", "models"), ("worker", "worker"), ("ffmpeg", "ffmpeg"))}
+
+
 class App:
     """一个临时目录、一个作品库，可以先后拉起多次。strict：截图时有告警也算失败，退出等 10 秒（证据场景）。"""
 
@@ -158,7 +164,12 @@ class Client:
     def close(self):
         with suppress(BrokenPipeError):  # 应用被强杀时小桥已经先走了
             self.p.stdin.close()
-        self.p.wait(timeout=10)
+        try:
+            self.p.wait(timeout=10)
+        except subprocess.TimeoutExpired as late:  # 有调用一直没回来，小桥就不退；不盖住先前那条失败
+            self.p.kill()
+            if not late.__context__:
+                raise
 
     def send(self, obj):
         line = json.dumps(obj, ensure_ascii=False) + "\n"
@@ -170,7 +181,7 @@ class Client:
         while b"\n" not in self.buf:
             left = deadline - time.monotonic()
             if left <= 0:
-                raise Fail("等回答超时")
+                raise Fail(f"等 {self.asked} 回答超时")
             ready, _, _ = select.select([fd], [], [], left)
             if ready:
                 chunk = os.read(fd, 65536)
@@ -182,6 +193,7 @@ class Client:
 
     def request(self, method, params, timeout):
         self.last += 1
+        self.asked = params.get("name", method)
         self.send({"jsonrpc": "2.0", "id": self.last,
                    "method": method, "params": params})
         deadline = time.monotonic() + timeout

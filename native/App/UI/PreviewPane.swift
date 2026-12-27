@@ -72,6 +72,7 @@ final class PreviewPane: FillView {
         guard let jpeg, let image = NSImage(data: jpeg), playerLayer.player?.currentItem == nil else { return }
         coverLayer.contents = image
         coverLayer.isHidden = false
+        LaunchProbe.shared.presented("cover_shown", on: self)
     }
 
     /// 文档变了（或刚打开）：重新组装、换上，停在原来的位置。文档副本只在组装时用。
@@ -99,6 +100,7 @@ final class PreviewPane: FillView {
                 } else if timeline.duration > 0 {
                     try await controller.load(timeline, at: at ?? controller.currentTime)
                     show(nil)
+                    LaunchProbe.shared.presented("real_frame", on: self) { [playerLayer] in playerLayer.isReadyForDisplay }
                     onShown?()
                 } else {
                     controller.player.replaceCurrentItem(with: nil)

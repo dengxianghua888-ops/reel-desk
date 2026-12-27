@@ -17,6 +17,7 @@
 # 7. 编译前的防线：完整的清单核对通过；Tests/Agent 的清单拿掉 Support/Harness.swift，核对报「清单不全」。
 # 8. 快测锁被别人拿着（上限 0 秒）：还没编译就退出 75。排队时 perf 锁被别人拿走：轮到自己也不编，放掉快测锁去等 perf 锁。
 # 9. premerge.sh 在一个假仓库上：全绿退 0，快测红退 1，合并冲突报出文件退 3；每次都切回原来的分支、放锁。
+# 10. 验收 S1 的判线：切第一刀那组窗口被挡住，1-direct 超线、没量够各来一次，都要照样判 fail。
 set -euo pipefail
 # shellcheck source=common.sh
 source "$(dirname "$0")/common.sh"
@@ -201,3 +202,14 @@ pre red 1
 pre clash 3
 case "$out" in *一.txt*) ;; *) printf '%s\n' "$out" >&2; fail "没报出冲突的文件。" ;; esac
 echo "9 通过：premerge.sh 全绿、有红、冲突各退各的码，都切回原来的分支、工作树干净。"
+
+# ---- 10 ----
+PYTHONPATH="$NATIVE/Tests/App/Smoke:$NATIVE/Tests/App/Accept" python3 -B - <<'PY' || fail "有一组窗口被挡住，别的组就不判 fail 了。"
+import app_driver, launch_line
+rows = [f"| {s} | {n} | 1 | 1 | 1 | {count} |" for s, n, _, count in launch_line.LAUNCH[1:]]
+for bad in ("900 | 900 | 10", "250 | 250 | 7"):
+    table = [*rows, f"| 1-direct | 冷启动到可操作 | 1 | {bad} |", "| 4-reopen-cut | 窗口被挡住 | — | — | — | 1 |"]
+    try: raise SystemExit(f"没判 fail：{launch_line.launch_line(chr(10).join(table), 'front_4-reopen-cut=Finder')}")
+    except app_driver.Fail as e: print(e)
+PY
+echo "10 通过：有一组窗口被挡住，别的组超线、没量够照样判 fail。"

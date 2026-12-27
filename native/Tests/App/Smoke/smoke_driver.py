@@ -19,7 +19,7 @@ import time
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I 不带脚本所在目录
-from app_driver import NO_WORK, SECOND, App, Client, Fail, clips_of, fingerprint, require
+from app_driver import NO_WORK, SECOND, App, Client, Fail, clips_of, fingerprint, require, transcription_setup
 
 exe, bridge, run_arg, media, ffmpeg, evidence_arg, folder, mode, unattended = sys.argv[1:]
 run = Path(run_arg)
@@ -537,8 +537,7 @@ def assistant_edit(project):
 
     window = until(lambda: match(r"窗口排上 (\d+)"), "主窗口", 35)[1]
     settings = library / "transcription.json"
-    config = {key: str(Path(folder) / part) for key, part in
-              (("python", "venv/bin/python"), ("models", "models"), ("worker", "worker"), ("ffmpeg", "ffmpeg"))}
+    config = transcription_setup(folder)
     confirm(f"在应用菜单打开设置，选择转写环境文件夹\n  {folder}\n"
             "看到「已保存转写环境」后关设置，回这里按 Return。若界面走不通，记录现象后按 Return 启用配置回退。")
     setup = "settings" if settings.exists() else "transcription.json fallback"

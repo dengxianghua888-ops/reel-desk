@@ -1,10 +1,11 @@
 // 长片计时的各项，由 Support/bench.sh 在性能锁里调用（`media-bench --bench <项> …`），每项打一行 JSON。
 //   diskprobe <目录> [wait]  静盘探针：200 次 4 KB write+fsync 的中位（毫秒）；wait 时不静就等（最多 60 秒）
 //   probe <文件> [轮数]       探测用时，和这期间本进程实际从盘上读了多少字节
-//   export <auto|passthrough|transcode> <源片> <成片> <段> [check] [dry] [title]
+//   export <auto|passthrough|transcode> <源片> <成片> <段> [check] [dry] [title|title3] [sticker] [full]
 //                            导出用时、内存峰值（每 100 毫秒采一次 phys_footprint）、写盘速度；段写成「起-止,起-止」（秒），
 //                            v5 是验证五的三段（切点都不在关键帧上），all 是整条；check 计时后再用 ffmpeg 逐帧校验；
-//                            dry 只走管线不写盘（ExportOptions.discardOutput）；title 在 10–20 秒加一条标题；
+//                            dry 只走管线不写盘（ExportOptions.discardOutput）；10–20 秒加：title 一条标题、title3 三条、
+//                            sticker 一张贴纸，full 让它们从头盖到尾；
 //                            cold 开始前把源片清出页缓存，warm 开始前把源片整个读进页缓存；都报源片在缓存里的比例和实际读盘量
 //   disk <源片> <目录> [块 KB]  盘的物理下限：顺序读、顺序写加 fsync、边读边写（见 DiskBench.swift）
 import Darwin
@@ -22,7 +23,7 @@ enum MediaBench {
             case "disk" where args.count >= 3: try disk(args[1], dir: args[2], blockKB: args.count > 3 ? Int(args[3]) ?? 1024 : 1024)
             case "rendercache" where args.count >= 3: try await renderCache(args[1], dir: args[2])
             default:
-                FileHandle.standardError.write(Data("用法：--bench diskprobe <目录> | probe <文件> [轮数] | export <方式> <源片> <成片> <段> [check] [dry] [title] [cold|warm] | disk <源片> <目录> [块 KB] | rendercache <源片> <目录>\n".utf8))
+                FileHandle.standardError.write(Data("用法：--bench diskprobe <目录> | probe <文件> [轮数] | export <方式> <源片> <成片> <段> [check] [dry] [title|title3] [sticker] [full] [cold|warm] | disk <源片> <目录> [块 KB] | rendercache <源片> <目录>\n".utf8))
                 return 2
             }
             return 0
@@ -131,9 +132,19 @@ enum MediaBench {
             at += p.1 - p.0
         }
         let flags = Set(args.dropFirst(4))
-        let card = Clip(id: "t", asset: "", sourceIn: 0, sourceOut: ticks(10), start: ticks(10),
-                        title: Title(text: "标题测试", size: 64), transform: Transform(x: 500, y: 850))
-        let doc = try await document(clips, assets: ["src": src], titles: flags.contains("title") ? [("v2", card)] : [])
+        let titles = flags.contains("title3") ? 3 : flags.contains("title") ? 1 : 0
+        let (from, length): (Double, Double) = flags.contains("full") ? (0, at) : (10, 10)
+        var assets = ["src": src]
+        var over = (0..<titles).map { k in
+            (track: "v\(k + 2)", clip: Clip(id: "t\(k)", asset: "", sourceIn: 0, sourceOut: ticks(length), start: ticks(from),
+                                            title: Title(text: "标题测试", size: 64), transform: Transform(x: 500, y: 850 - 250 * k)))
+        }
+        if flags.contains("sticker") {
+            typealias Still = MediaTests.StillImageTests
+            assets["png"] = try Still.draw(try Env.scratch("sticker").appendingPathComponent("s.png"), 1024, 1024, Still.red, Still.clear)
+            over.append(("s", Still.clip("s", "png", length, at: from, scale: 300)))
+        }
+        let doc = try await document(clips, assets: assets, titles: over)
         var options = ExportOptions(mode: mode)
         options.discardOutput = flags.contains("dry")
         if flags.contains("cold") { evict(src.path) }
@@ -143,7 +154,7 @@ enum MediaBench {
         let r = try await Exporter().export(doc, to: out, options: options)
         let peak = sampler.stop()
         let diskRead = Double(diskBytesRead() - disk0) / 1_048_576
-        emit(["item": "export", "mode": mode.rawValue, "dry": options.discardOutput, "title": flags.contains("title"),
+        emit(["item": "export", "mode": mode.rawValue, "dry": options.discardOutput, "titles": titles, "sticker": flags.contains("sticker"), "full": flags.contains("full"),
               "path": r.path.rawValue, "note": r.note ?? "",
               "file": src.lastPathComponent, "pieces": pieces.map { [r3($0.0), r3($0.1)] },
               "output_s": r3(MediaTime.seconds(r.duration)), "elapsed_s": r3(r.seconds),

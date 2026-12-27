@@ -7,6 +7,9 @@
 #
 #   native/Tests/Media/Support/bench.sh            全套：探测、纯剪切加校验、重编码 1 分钟和整条
 #   native/Tests/Media/Support/bench.sh pipeline   分清盘和管线：纯剪切不写盘 / 写盘，1 分钟重编码不带 / 带标题
+#   native/Tests/Media/Support/bench.sh title      导出内存峰值（计分 10，线 300 MB）：1 分钟不带标题、一条（两次）、三条、
+#                                                  贴纸加标题，整条 10 分钟一条（两次）；再各来一次一条标题从头盖到尾的，
+#                                                  看用时（合成器每帧都要画、要缩）
 #   native/Tests/Media/Support/bench.sh transcode  只量 10 分钟 4K 整条重编码（M-3 的线：≤ 45 秒），写盘、不写盘各一次
 #   native/Tests/Media/Support/bench.sh disk       盘的物理下限（同一块外接盘，不经页缓存）：顺序读源片、顺序写同样大小加 fsync、
 #                                                  读回、边读边写，1 MB 和 8 MB 两种块；再把纯剪切（计分板 7b）拆成
@@ -69,6 +72,15 @@ if [ "${1:-}" = transcode ]; then
     bench diskprobe "$RUN" wait
     bench export transcode "$FOURK" "$RUN/transcode.mov" all
     rm -f "$RUN/transcode.mov"
+    finish
+    exit 0
+fi
+if [ "${1:-}" = title ]; then
+    for run in 0-60 "0-60 title" "0-60 title" "0-60 title3" "0-60 title sticker" "all title" "all title" "0-60 title full" "all title full"; do
+        # shellcheck disable=SC2086
+        bench export transcode "$FOURK" "$RUN/title.mov" $run
+        rm -f "$RUN/title.mov"
+    done
     finish
     exit 0
 fi

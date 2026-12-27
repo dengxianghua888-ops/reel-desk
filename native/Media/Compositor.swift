@@ -78,11 +78,14 @@ final class CanvasInstruction: NSObject, AVVideoCompositionInstructionProtocol, 
     /// 出画的色彩标记（RenderLayout.canvasColor）和它的色彩空间。
     let color: ColorTags
     let space: CGColorSpace
+    /// 画布大小；nil 是出画多大画布就多大。
+    let canvas: CGSize?
 
-    init(timeRange: CMTimeRange, layers: [CanvasLayer], color: ColorTags) {
+    init(timeRange: CMTimeRange, layers: [CanvasLayer], color: ColorTags, canvas: CGSize? = nil) {
         self.timeRange = timeRange
         self.layers = layers
         self.color = color
+        self.canvas = canvas
         space = CVImageBufferCreateColorSpaceFromAttachments(CanvasRender.attachments(color) as CFDictionary)?.takeRetainedValue()
             ?? CGColorSpace(name: CGColorSpace.itur_709)!
         var seen: Set<CMPersistentTrackID> = []
@@ -95,9 +98,15 @@ class CanvasCompositor: NSObject, AVVideoCompositing, @unchecked Sendable {
     class var pixelFormat: OSType { kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange }
     class var otherFormat: OSType { kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange }
 
-    private let queue = DispatchQueue(label: "media.canvas", qos: .userInitiated)
+    let queue = DispatchQueue(label: "media.canvas", qos: .userInitiated)
     private let lock = NSLock()
     private var generation = 0
+    /// 出画比画布小时（`shrunk`）用，只在合成队列上碰。画布大的底稿只有两张，轮着画：一张交给 GPU 缩，接着在另一张上画
+    /// 下一帧（堵着等缩完，标题盖满全片时导出慢两成多）；轮到的那张还没缩完才等它。
+    private var drafts: [(image: CVPixelBuffer, shrinking: FrameScaler.Pending?)] = []
+    var scaler: FrameScaler?
+    /// 等 GPU 缩完，照先后交帧。
+    private let handover = DispatchQueue(label: "media.canvas.shrunk", qos: .userInitiated, autoreleaseFrequency: .workItem)
 
     /// 源帧要和出画同一种格式：能原样交出去。
     var sourcePixelBufferAttributes: [String: any Sendable]? {
@@ -128,16 +137,42 @@ class CanvasCompositor: NSObject, AVVideoCompositing, @unchecked Sendable {
                     return request.finish(with: MediaError.failed("合成指令不是画布指令"))
                 }
                 do {
-                    let frame = try CanvasRender.frame(ins, at: request.compositionTime, size: request.renderContext.size,
+                    let size = request.renderContext.size, canvas = ins.canvas ?? size
+                    let frame = try CanvasRender.frame(ins, at: request.compositionTime, size: canvas,
                                                        format: Self.pixelFormat,
                                                        source: { request.sourceFrame(byTrackID: $0) },
-                                                       newBuffer: { request.renderContext.newPixelBuffer() })
-                    request.finish(withComposedVideoFrame: frame)
+                                                       newBuffer: { canvas == size ? request.renderContext.newPixelBuffer() : blank(canvas) })
+                    guard canvas != size else { return request.finish(withComposedVideoFrame: frame) }
+                    let shrunk = try shrink(frame, to: size)
+                    handover.async {
+                        do { job.request.finish(withComposedVideoFrame: try shrunk.wait()) } catch { job.request.finish(with: error) }
+                    }
                 } catch {
                     request.finish(with: error)
                 }
             }
         }
+    }
+
+    private func blank(_ canvas: CGSize) -> CVPixelBuffer? {
+        if drafts.count == 2 {
+            drafts.swapAt(0, 1)
+            _ = try? drafts[1].shrinking?.wait()
+            return drafts[1].image
+        }
+        var made: CVPixelBuffer?
+        CVPixelBufferCreate(nil, Int(canvas.width), Int(canvas.height), Self.pixelFormat,
+                            requiredPixelBufferAttributesForRenderContext as CFDictionary, &made)
+        if let made { drafts.append((made, nil)) }
+        return made
+    }
+
+    private func shrink(_ frame: CVPixelBuffer, to size: CGSize) throws -> FrameScaler.Pending {
+        scaler = scaler ?? FrameScaler(width: Int(size.width), height: Int(size.height))
+        guard let scaler else { throw MediaError.failed("合成器没有 GPU，缩不了画面") }
+        let pending = try scaler.submit(frame)
+        if let last = drafts.indices.last, drafts[last].image === frame { drafts[last].shrinking = pending }
+        return pending
     }
 
     /// 定位、换播放项时系统叫这个：已经排上队还没画的都按取消交回。
@@ -155,6 +190,17 @@ class CanvasCompositor: NSObject, AVVideoCompositing, @unchecked Sendable {
 final class CanvasCompositor10: CanvasCompositor, @unchecked Sendable {
     override class var pixelFormat: OSType { kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange }
     override class var otherFormat: OSType { kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange }
+}
+
+extension AVVideoComposition {
+    /// 同一份画面，照旧按画布画，合成器缩到 `size` 再交出来（重编码用）。读出口会先合成好七八帧压着等人取，
+    /// 4K 10 位一帧 24 MB，缩到 1080p 是 6 MB。
+    func shrunk(to size: CGSize) -> AVVideoComposition {
+        AVVideoComposition(configuration: .init(
+            colorPrimaries: colorPrimaries, colorTransferFunction: colorTransferFunction, colorYCbCrMatrix: colorYCbCrMatrix,
+            customVideoCompositorClass: customVideoCompositorClass, frameDuration: frameDuration, instructions: instructions,
+            renderSize: size))
+    }
 }
 
 /// 画一帧。和系统的请求对象分开，快测可以直接调。

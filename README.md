@@ -1,30 +1,37 @@
+<div align="center">
+
 # 剪辑 Agent
 
-一个 Mac 原生剪辑器。Agent 可以替你动手剪，但它的每一刀先进草稿，你点了「采用」才进工程，采用算一步撤销。
+### Agent 动手剪，你点头才算数
+
+Mac 原生剪辑器 · 一个 Swift 进程 · 安装包不到 3 MB · 接 Claude Code 和 Codex
+
+[![macOS 26+](https://img.shields.io/badge/macOS-26%2B-000000?logo=apple&logoColor=white)](#自己构建)
+[![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)](native/README.md)
+[![MCP](https://img.shields.io/badge/MCP-stdio-6f42c1)](native/Agent/README.md)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
+**简体中文** · [English](#english)
+
+[亮点](#亮点) · [为什么重做](#为什么重做) · [架构](#架构) · [人和 Agent 怎么分工](#人和-agent-怎么分工) · [功能和进度](#功能和进度) · [走一遍](#走一遍) · [自己构建](#自己构建)
 
 ![设计稿：助手找出 23 处口误和重复，等你审阅](<docs/current/方案-20261115/附录E-设计原型/03-编辑器-审阅建议.png>)
 
 <sub>本页的界面图都是设计稿，画的是做完以后的样子。今天的安装包做到哪一步，看[功能和进度](#功能和进度)。</sub>
 
-> **现在的状态**：进行中的工程，还不是成品。安装包没有签名和公证，也还没有外部用户试过。下面每个数字都写了是怎么量的，每项功能都标了做到哪一档。
+</div>
 
-<details>
-<summary>English</summary>
+> [!NOTE]
+> 进行中的工程，还不是成品。安装包没有签名和公证，也还没有外部用户试过。
 
-Editing Agent is a native macOS video editor built around one rule: every change to a project is a command appended to a journal. The timeline UI, external agents (Claude Code or Codex over MCP) and the in-app assistant all go through that same door. Agents work in drafts; you adopt a draft as a single undoable step. It is one Swift process and about 8 MB unpacked. Work in progress. The documentation is in Chinese.
+## 亮点
 
-</details>
-
-## 目录
-
-- [为什么重做](#为什么重做)
-- [架构](#架构)
-- [人和 Agent 怎么分工](#人和-agent-怎么分工)
-- [这个仓库是怎么写出来的](#这个仓库是怎么写出来的)
-- [功能和进度](#功能和进度)
-- [走一遍](#走一遍)
-- [自己构建](#自己构建)
-- [已知的限制](#已知的限制)
+- **Agent 的每一刀都是草稿。** 它在从工程分出去的草稿里改，改完交一条建议。你看过，点「采用」才并进工程，算一步撤销；不采用，工程里不留痕迹。
+- **用你已经在用的 Agent。** Claude Code、Codex 经 MCP 接进来。它们的工具清单是从内核的命令表生成的，界面能做的它们都能做。不想开终端，应用里也有一个助手。
+- **不用等。** 启动约 0.3 秒；10 分钟的手机 4K 原片，导入后不到 1 秒就能下第一刀。素材不转码、不复制，用的就是硬盘上那个文件。
+- **不用按保存。** 每一步落盘了才报成功，约 1 毫秒。任意时刻强杀，报过成功的修改都在；关掉重开，还能接着撤销。
+- **小。** 一个 Swift 进程，没有本机服务。安装包不到 3 MB，空作品占 28 MB 内存。
+- **进度照实写。** 每个数字写了怎么量的，每项功能标了做到哪一档，没过线的也列着。
 
 ## 为什么重做
 
@@ -33,6 +40,13 @@ Editing Agent is a native macOS video editor built around one rule: every change
 查下来，慢不在哪一步写得差，在做了太多本来不用做的事。它把你硬盘上的文件当成不可信的上传件：导入先转码，建一个作品要把同一条素材从头到尾哈希 11 遍，保存一步要过 3 次本机 HTTP、落盘 4 份，6 个常驻进程里有 4 个只负责看着别的进程。
 
 2026 年 12 月 9 日决定换掉整个结构，用 Swift 重写成一个原生进程。思路只有一句：**要快一百倍，办法是让大部分步骤根本不发生。** 把每一步都做快，到不了。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/numbers-dark.svg">
+    <img src="docs/assets/readme/numbers-light.svg" width="880" alt="四个数字：导入到第一刀 0.15 秒（上一版约 497 秒）；读出 60 分钟素材的信息 0.16 秒（上一版 72 秒）；空作品内存 28 MB（上一版 0.95 GB）；安装包 2.6 MB（上一版 237 MB）">
+  </picture>
+</p>
 
 | 等什么 | 上一版 | 现在 | 怎么量的 |
 |---|---|---|---|
@@ -72,18 +86,24 @@ Editing Agent is a native macOS video editor built around one rule: every change
 
 ## 架构
 
-```text
-双击
-└─ 一个原生进程（Swift）
-   ├─ 内核  Kernel     文档模型 · 命令登记表 · 日志和快照 · 草稿 · 素材登记
-   ├─ 媒体  Media      读片和播放 · 合成 · 分段渲染 · 导出
-   ├─ 界面  App        窗口、时间线、预览、审阅条、各面板（AppKit 为主）
-   ├─ Agent            由命令表生成的工具 · 本机套接字上的 MCP · 应用内助手 · 方法库
-   ├─ 互通  Interop    FCPXML · 工程包
-   └─ 按需进程 Workers  口播转写，用到才起，用完就退
+双击打开的是一个原生进程，里面分这几块：
+
+```mermaid
+flowchart TB
+    App["界面 App<br/>窗口 · 时间线<br/>预览 · 审阅条<br/>各面板"]
+    Agent["Agent<br/>命令表生成的工具<br/>MCP · 应用内助手<br/>方法库"]
+    Media["媒体 Media<br/>读片和播放 · 合成<br/>分段渲染 · 导出"]
+    Workers["转写 Workers<br/>用到才起一个进程<br/>用完就退"]
+    Kernel["内核 Kernel<br/>文档 · 命令登记表<br/>日志和快照 · 草稿<br/>素材登记"]
+    App --> Agent
+    App --> Media
+    App --> Workers
+    Agent --> Kernel
+    Media --> Kernel
+    Workers --> Kernel
 ```
 
-媒体和 Agent 都只依赖内核，互相不依赖。内核只依赖 Swift 标准库、Foundation 和 SQLite。
+箭头是「依赖」。Agent、媒体、转写三块都只依赖内核，互相不依赖；内核只依赖 Swift 标准库、Foundation 和 SQLite。界面在最上面把它们接起来，FCPXML 和工程包的互通（`Interop`）跟界面编在一起。
 
 定下这个结构的是八个决定：
 
@@ -126,12 +146,13 @@ Editing Agent is a native macOS video editor built around one rule: every change
 
 让 Agent 改时间线，最怕两件事：它改了什么你不知道，它改坏了你退不回去。这里的做法是在它和你的工程之间隔一层草稿。
 
-```text
-Agent 读工程 ─▶ 在自己的草稿里改（每一步都落盘）─▶ 提交成一条建议
-                                                       │
-                       你在审阅条上看「改了什么」 ◀─────┘
-                              │
-              采用：并进工程，一步撤销      丢掉：工程里不留痕迹
+```mermaid
+flowchart LR
+    A["Agent 读工程"] --> B["在自己的草稿里改<br/>每一步都落盘"]
+    B --> C["提交成一条建议"]
+    C --> D{"你在审阅条上看<br/>改了什么"}
+    D -- 采用 --> E["并进工程<br/>算一步撤销"]
+    D -- 丢掉 --> F["工程里不留痕迹"]
 ```
 
 ![设计稿：Agent 正在改，你同时在拖片段](<docs/current/方案-20261115/附录E-设计原型/05-Agent正在操作.png>)
@@ -148,11 +169,12 @@ Agent 读工程 ─▶ 在自己的草稿里改（每一步都落盘）─▶ �
 
 Agent 有两种，用的是同一组工具，受的是同一套约束。
 
-**外接 Agent：Claude Code、Codex。** 应用开着的时候，在本机开一个 Unix 套接字（权限 0600），不开网络端口。安装包里带一个小桥，把 Agent 的标准输入输出原样转过去：
+**外接 Agent：Claude Code、Codex。** 应用开着的时候，在本机开一个 Unix 套接字（权限 0600），不开网络端口。安装包里带一个小桥 `editing-agent-bridge`，把 Agent 的标准输入输出原样转过去，走的就是 MCP：
 
-```text
-Claude Code / Codex ──stdio──▶ editing-agent-bridge ──Unix 套接字──▶ 应用进程
-                               按需启动，约 1 毫秒        一行一条 JSON（MCP）
+```mermaid
+flowchart LR
+    A["Claude Code<br/>Codex"] -- "标准输入输出" --> B["小桥<br/>按需启动<br/>约 1 毫秒"]
+    B -- "Unix 套接字<br/>一行一条 JSON" --> C["应用进程"]
 ```
 
 **应用内助手。** 不想开终端，就在助手栏里说。它用你自己的 Anthropic 密钥，密钥存在系统钥匙串里，不写日志，不进工程。第一次要把东西发给模型之前，它按类别问你：工程结构、素材路径、画面截图、文字稿。你不同意的那一类不发。口播转写在你自己的电脑上跑，不联网。
@@ -187,44 +209,53 @@ Claude Code / Codex ──stdio──▶ editing-agent-bridge ──Unix 套接�
 
 ## 功能和进度
 
-四档说法，从低到高：**代码在了**（写了，有单元测试）、**跑过了**（在开发机上整条走通过）、**在安装包里能用**（对着打出来的包验收过）、**质量达标**（真人试用后认可）。下面的表是 2026 年 12 月 25 日的情况，还没有任何一项到「质量达标」。
+每项功能标的是做到哪一档。一共四档，从低到高：
+
+| | 档 | 意思 |
+|:-:|---|---|
+| ⚪ | 代码在了 | 写了，有单元测试 |
+| 🟡 | 跑过了 | 在开发机上整条走通过 |
+| 🟢 | 在安装包里能用 | 对着打出来的包验收过 |
+| | 质量达标 | 真人试用后认可 |
+
+下面是 2026 年 12 月 25 日的情况，还没有任何一项到「质量达标」。
 
 **剪辑**
 
 | 功能 | 做到哪 |
 |---|---|
-| 导入手机 4K 原片（变帧、HDR），不转码，不复制 | 在安装包里能用 |
-| 分割、移动、裁切、删除、波纹删除 | 在安装包里能用 |
-| 标题文字、贴纸、画面变换、关键帧、蒙版、模糊 | 在安装包里能用 |
-| 撤销和重做，关掉重开以后还能撤 | 在安装包里能用 |
-| 不用按保存；任意时刻强杀，报过成功的修改都在 | 在安装包里能用。内核强杀 1000 次、包里 20 轮，零丢失 |
-| 导出 mp4，能纯剪切的不重新编码 | 在安装包里能用 |
-| 导出 FCPXML，给达芬奇和 Final Cut Pro | 在安装包里能用。还没人在这两个软件里实际导入过 |
-| 调色 LUT、转场（叠化、闪黑、四向擦除）、声音交叉淡化 | 跑过了 |
-| 「记录」面板：每一步是谁做的 | 跑过了 |
-| 导入上一版的旧作品，附损失清单 | 跑过了 |
+| 导入手机 4K 原片（变帧、HDR），不转码，不复制 | 🟢 在安装包里能用 |
+| 分割、移动、裁切、删除、波纹删除 | 🟢 在安装包里能用 |
+| 标题文字、贴纸、画面变换、关键帧、蒙版、模糊 | 🟢 在安装包里能用 |
+| 撤销和重做，关掉重开以后还能撤 | 🟢 在安装包里能用 |
+| 不用按保存；任意时刻强杀，报过成功的修改都在 | 🟢 在安装包里能用。内核强杀 1000 次、包里 20 轮，零丢失 |
+| 导出 mp4，能纯剪切的不重新编码 | 🟢 在安装包里能用 |
+| 导出 FCPXML，给达芬奇和 Final Cut Pro | 🟢 在安装包里能用。还没人在这两个软件里实际导入过 |
+| 调色 LUT、转场（叠化、闪黑、四向擦除）、声音交叉淡化 | 🟡 跑过了 |
+| 「记录」面板：每一步是谁做的 | 🟡 跑过了 |
+| 导入上一版的旧作品，附损失清单 | 🟡 跑过了 |
 
 **Agent**
 
 | 功能 | 做到哪 |
 |---|---|
-| Claude Code、Codex 经 MCP 操作时间线 | 在安装包里能用。验收时由脚本扮演 Agent，不含听懂人话 |
-| Agent 读工程、读日志、取某一刻的画面 | 在安装包里能用 |
-| 建议、采用、撤回 | 跑过了 |
-| 口播：本机转写，按词去口误和重复 | 跑过了 |
-| 应用内助手：自己的密钥，按类别同意 | 跑过了。验收时模型由脚本扮演 |
-| 按意思剪，比如「剪成 3 分钟精华版」 | 代码在了 |
+| Claude Code、Codex 经 MCP 操作时间线 | 🟢 在安装包里能用。验收时由脚本扮演 Agent，不含听懂人话 |
+| Agent 读工程、读日志、取某一刻的画面 | 🟢 在安装包里能用 |
+| 建议、采用、撤回 | 🟡 跑过了 |
+| 口播：本机转写，按词去口误和重复 | 🟡 跑过了 |
+| 应用内助手：自己的密钥，按类别同意 | 🟡 跑过了。验收时模型由脚本扮演 |
+| 按意思剪，比如「剪成 3 分钟精华版」 | ⚪ 代码在了 |
 
 **库和多版本**
 
 | 功能 | 做到哪 |
 |---|---|
-| 方法库：浏览、启用、导入导出、把这次的过程存成方法 | 跑过了 |
-| 风格卡 | 在安装包里能用。现在只有一张卡 |
-| 助手库和评审模式 | 跑过了 |
-| 记忆：从你的采用和撤回里提候选偏好，你确认了才成规则 | 跑过了 |
-| 一句话出三版，并排比，挑一版采用 | 跑过了 |
-| 工程包、创作包的导出导入 | 工程包跑过了；创作包的界面在做 |
+| 方法库：浏览、启用、导入导出、把这次的过程存成方法 | 🟡 跑过了 |
+| 风格卡 | 🟢 在安装包里能用。现在只有一张卡 |
+| 助手库和评审模式 | 🟡 跑过了 |
+| 记忆：从你的采用和撤回里提候选偏好，你确认了才成规则 | 🟡 跑过了 |
+| 一句话出三版，并排比，挑一版采用 | 🟡 跑过了 |
+| 工程包、创作包的导出导入 | 🟡 工程包跑过了；创作包的界面在做 |
 
 ![设计稿：库的剪辑风格页](<docs/current/方案-20261115/附录E-设计原型/07-库.png>)
 
@@ -355,3 +386,15 @@ native/scripts/package.sh --out ~/Desktop/editing-agent-build
 [Apache License 2.0](LICENSE)。第三方内容的署名在 [NOTICE](NOTICE)。
 
 转写用的 Python 运行时、模型和 ffmpeg 不在仓库里，自己安装时各按它们的许可证使用。
+
+## English
+
+Editing Agent is a native macOS video editor where an AI agent can do the cutting, and nothing lands in your project until you accept it.
+
+- **Drafts, not surprises.** An agent edits in a draft branched from your project and submits it as a proposal. You review it and adopt it as a single undoable step, or discard it without a trace.
+- **Bring your own agent.** Claude Code and Codex connect over MCP. Their tool list is generated from the same command table the timeline UI uses, so there is one code path for every edit. There is also an in-app assistant if you would rather not open a terminal.
+- **One door.** Every change is a command appended to a journal. That journal is the save format, the undo stack, the crash-recovery log and the record of who did what.
+- **Fast and small.** One Swift process, no local services. It launches in about 0.3 s, a 10-minute 4K phone clip is ready for the first cut in under a second, and the zipped package is under 3 MB.
+- **Honest status.** Work in progress. The package is not signed or notarized, and no outside user has tried it yet. Every number says how it was measured, and every feature is marked with how far it has got.
+
+The source is under [`native/`](native/README.md). The rest of this page and the docs are in Chinese. To build it yourself, see [自己构建](#自己构建). Licensed under [Apache-2.0](LICENSE).

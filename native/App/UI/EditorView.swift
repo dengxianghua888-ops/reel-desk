@@ -383,7 +383,7 @@ final class EditorViewController: NSViewController {
                 guard let self else { return }
                 self.timeline.commandFinished(ok: outcome == .done) // 预览、属性栏、撤销按钮跟着变更流刷新
                 switch outcome {
-                case .done: break
+                case .done: LaunchProbe.shared.mark("cut_saved") // 命令返回时已落盘
                 case .dropped(let why):
                     self.properties.effects.revert()
                     self.banner.show(UIText.editDropped(why), tone: .info)

@@ -9,7 +9,11 @@
 // EDITING_AGENT_PROBE_WORKS：base64 的作品列表 JSON，给 `open` 方式用，不读盘。
 // EDITING_AGENT_PROBE_HOLD=<秒>：不等列表，到点就交结果（量「作品库读不出来时界面卡不卡」）。
 // EDITING_AGENT_PROBE_RESIDENT=1：交完结果不退出，关窗驻留，等一次「重新打开」事件，量窗口叫回来多快。
+// EDITING_AGENT_PROBE_CUT=1：量「冷启动到切完第一刀」。作品库里记着上次的作品，应用自己回去；时间线一上屏就替人切一刀，切完就退：
+//   reopened（编辑页换上） timeline_shown（时间线上屏，能切了） cut_pressed cut_saved（命令返回，已落盘）
+//   cut_drawn（画出了两段） cut_shown（两段的时间线上屏） cover_shown（封面帧上屏） real_frame（播放器真帧上屏）
 import AppKit
+import Kernel
 
 @MainActor
 final class LaunchProbe {
@@ -21,6 +25,7 @@ final class LaunchProbe {
     let inlineWorks: [WorkRow]?
     private let hold: Double?
     private let resident: Bool
+    private let cuts: Bool
     private let t0: Double
     private var marks: [String: Double] = [:]
     private var extra: [String: String] = [:]
@@ -36,6 +41,7 @@ final class LaunchProbe {
         t0 = run == nil ? 0 : Self.processStart()
         hold = env["EDITING_AGENT_PROBE_HOLD"].flatMap(Double.init)
         resident = env["EDITING_AGENT_PROBE_RESIDENT"] == "1"
+        cuts = run != nil && env["EDITING_AGENT_PROBE_CUT"] == "1"
         if run != nil, let b64 = env["EDITING_AGENT_PROBE_WORKS"], let data = Data(base64Encoded: b64) {
             inlineWorks = try? JSONDecoder().decode([WorkRow].self, from: data)
         } else {
@@ -90,19 +96,23 @@ final class LaunchProbe {
     /// 首帧和作品列表都上屏了，才往事件队列里投一次点击（列表比首帧晚到时，早点会点在空表上）。
     /// 记下点的那一刻窗口是不是前台（不是前台时 AppKit 把它当激活点击，不选中行）。
     private func maybeClick() {
-        guard marks["first_frame"] != nil, marks["list_shown"] != nil, marks["click_posted"] == nil,
+        guard !cuts, marks["first_frame"] != nil, marks["list_shown"] != nil, marks["click_posted"] == nil,
               let window, let p = clickPoint?() else { return }
         note("key_at_click", "\(window.isKeyWindow)")
         note("active_at_click", "\(NSApp.isActive)")
+        click(window, at: p) { NSApp.postEvent($0, atStart: false) }
+        mark("click_posted")
+    }
+
+    private func click(_ window: NSWindow, at p: NSPoint, _ deliver: @MainActor (NSEvent) -> Void) {
         let ts = ProcessInfo.processInfo.systemUptime
         for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
             if let e = NSEvent.mouseEvent(with: type, location: p, modifierFlags: [], timestamp: ts,
                                           windowNumber: window.windowNumber, context: nil, eventNumber: 0,
                                           clickCount: 1, pressure: type == .leftMouseDown ? 1 : 0) {
-                NSApp.postEvent(e, atStart: false)
+                deliver(e)
             }
         }
-        mark("click_posted")
     }
 
     /// EDITING_AGENT_PROBE_OPEN=1（自检截图用）：列表有了以后 1 秒打开第一个作品。
@@ -116,6 +126,45 @@ final class LaunchProbe {
         marks["ready"] = need.compactMap { marks[$0] }.max()
         startHeartbeat()
         DispatchQueue.main.asyncAfter(deadline: .now() + 3) { self.finish(reason: "idle") }
+    }
+
+    // MARK: 切第一刀（EDITING_AGENT_PROBE_CUT=1）
+
+    /// `view` 上这次的改动上屏后记一笔；`ready` 还不成立就再等下一次刷新。
+    func presented(_ name: String, on view: NSView, when ready: @escaping @MainActor () -> Bool = { true },
+                   then next: @escaping @MainActor () -> Void = {}) {
+        guard cuts, marks[name] == nil else { return }
+        afterNextPresent(view) {
+            guard ready() else { return self.presented(name, on: view, when: ready, then: next) }
+            self.mark(name)
+            next()
+            guard self.marks["cut_shown"] != nil, self.marks["real_frame"] != nil else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self.finish(reason: "cut") } // 留给「窗口可见」的通知
+        }
+    }
+
+    /// 时间线画了一遍：第一次画出那一段，等它上屏就切；切完画出两段，再等上屏。
+    func timelineDrawn(_ canvas: TimelineView) {
+        guard cuts else { return }
+        let clips = canvas.slice.tracks.flatMap(\.clips)
+        if clips.count == 1, marks["timeline_drawn"] == nil {
+            mark("timeline_drawn")
+            presented("timeline_shown", on: canvas, then: { self.cut(clips[0].clip, on: canvas) })
+        } else if clips.count == 2, marks["cut_drawn"] == nil {
+            mark("cut_drawn")
+            presented("cut_shown", on: canvas)
+        }
+    }
+
+    /// 用户切第一刀的两下：点刻度尺把播放头放到片段中间（重开后它在 0，切不了），再按 S。事件交给窗口，走产品自己的分割。
+    private func cut(_ clip: Clip, on canvas: TimelineView) {
+        guard let window = canvas.window else { return }
+        let x = TimelineMetrics.header + canvas.scale.x(clip.start + clip.duration / 2)
+        mark("cut_pressed")
+        click(window, at: canvas.convert(NSPoint(x: x, y: TimelineMetrics.ruler / 2), to: nil), window.sendEvent)
+        if let s = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                                    windowNumber: window.windowNumber, context: nil, characters: "s",
+                                    charactersIgnoringModifiers: "s", isARepeat: false, keyCode: 1) { window.sendEvent(s) }
     }
 
     private func startHeartbeat() {

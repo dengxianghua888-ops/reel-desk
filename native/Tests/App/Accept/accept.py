@@ -28,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Smoke"))  # python
 from app_driver import NO_WORK, SECOND, App, Client, Fail, clips_of, fingerprint, require
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from launch_line import launch_line
+from spoken_cut import s11
 
 scene, macos, run_arg, ffmpeg, out_arg = sys.argv[1:]
 run, out = Path(run_arg), Path(out_arg) / scene
@@ -468,10 +469,12 @@ def s1():
         missing.append("没拿到 perf 或 screen 锁，见 measure.log")
         return "没量"
     require(code == 0, f"measure.sh 退出码 {code}，见 measure.log")
-    return launch_line((out / "summary.md").read_text(encoding="utf-8"))
+    said, unmeasured = launch_line(*((out / name).read_text(encoding="utf-8") for name in ("summary.md", "env.txt")))
+    missing.extend(unmeasured)
+    return said
 
 
-SCENES = {"S1": s1, "S2": s2, "S3": s3, "S4": s4, "S5": s5, "S8": s8, "S9": s9, "S10": s10}
+SCENES = {"S1": s1, "S2": s2, "S3": s3, "S4": s4, "S5": s5, "S8": s8, "S9": s9, "S10": s10, "S11": lambda: s11(sys.modules[__name__])}
 signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))  # 走 finally，不留下应用
 started = time.monotonic()
 try:

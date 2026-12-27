@@ -10,7 +10,7 @@ import MetalPerformanceShaders
 final class FrameScaler {
     let width: Int
     let height: Int
-    private let queue: MTLCommandQueue
+    let queue: MTLCommandQueue
     private let cache: CVMetalTextureCache
     private let bilinear: MPSImageBilinearScale
     private let lanczos: MPSImageLanczosScale
@@ -37,8 +37,15 @@ final class FrameScaler {
         fileprivate let keep: [CVMetalTexture]
 
         func image() async throws -> CVPixelBuffer {
+            await buffer?.completed()
+            return try finished()
+        }
+
+        /// 同 `image`，堵着等（合成器在交帧的队列上用）。
+        func wait() throws -> CVPixelBuffer { buffer?.waitUntilCompleted(); return try finished() }
+
+        private func finished() throws -> CVPixelBuffer {
             guard let buffer else { return output }
-            await buffer.completed()
             guard buffer.status == .completed else {
                 throw MediaError.failed("GPU 缩放失败：\(buffer.error?.localizedDescription ?? "状态 \(buffer.status.rawValue)")")
             }

@@ -1,20 +1,23 @@
 #!/bin/bash
 # 最小验收：对着一个安装包，每个场景一条命令，看它在这个包里能不能用。
 #
-#   native/scripts/accept.sh --app <剪辑Agent.app> --out <证据目录> [S1 S2 S3 S4 S5 S8 S9 S10 S13 S14 | all]
+#   native/scripts/accept.sh --app <剪辑Agent.app> --out <证据目录> [S1 S2 S3 S4 S5 S8 S9 S10 S11 S13 S14 | all]
 #
 # 每个场景一行写进 <证据目录>/summary.tsv：场景、结论（pass、fail、blocked）、秒、一句话；日志、截图、工程库副本在
 # <证据目录>/<场景>/。blocked 是没测成：产品还做不到，或者这台机器上按不到，一句话里写缺什么。
 # 退出码：全过 0，有 fail 1，没有 fail 但有 blocked 75。证据目录要在外盘、还不存在。
 # S1 用 Tests/App/Launch/measure.sh 量，它自己拿 perf、screen 两把锁。S13 S14 转给 smoke-agent.sh，钩子替人走每一步，不用人在场。
-# 冒烟已经有的 S11 S17 S18 S21 也能点名，结果记进同一张表；S11 要人在终端照提示点窗口。屏幕锁着时 S1、S17 是 blocked。
-# 场景在 native/Tests/App/Accept/accept.py。应用在隔离的 HOME、作品库、内存钥匙串里跑，碰不到真的；
+# 冒烟已经有的 S17 S18 S21 也能点名，结果记进同一张表。屏幕锁着时 S1、S17 是 blocked。
+# 场景在 native/Tests/App/Accept/accept.py，S11 在旁边的 spoken_cut.py，样片和转写环境跟 S13 用同一份。
+# 应用在隔离的 HOME、作品库、内存钥匙串里跑，碰不到真的；
 # S1 照 measure.sh 的办法，换随机的包标识、用自己造的作品库，HOME 没隔离。
 set -euo pipefail
 # shellcheck source=common.sh
 source "$(dirname "$0")/common.sh"
+# shellcheck source=spoken-sample.sh
+source "$SCRIPTS/spoken-sample.sh"
 
-ALL=(S1 S2 S3 S4 S5 S8 S9 S10 S13 S14)
+ALL=(S1 S2 S3 S4 S5 S8 S9 S10 S11 S13 S14)
 APP="" OUT="" SCENES=()
 die() { echo "accept：$*" >&2; exit 2; }
 while [ $# -gt 0 ]; do
@@ -55,10 +58,6 @@ trap 'exit 130' INT TERM
 
 smoke() { # <场景> <smoke-agent.sh 的开关> [--unattended]：结论看退出码，75 是它自己报的 blocked
     local started=$SECONDS rc=0 verdict=pass
-    if [[ "$1" == S11 && ! -t 0 ]]; then
-        printf '%s\tblocked\t0\t要人照提示点窗口，请在终端里跑\n' "$1" >>"$SUMMARY"
-        return
-    fi
     "$SCRIPTS/smoke-agent.sh" --app "$APP" "$2" "$OUT/$1" ${3:+"$3"} 2>&1 | tee "$OUT/$1.log" || rc=$?
     case "$rc" in 0) ;; 75) verdict=blocked ;; *) verdict=fail ;; esac
     printf '%s\t%s\t%s\t%s\n' "$1" "$verdict" $((SECONDS - started)) "$(grep "^smoke-agent" "$OUT/$1.log" | tail -n 1 | tr '\t' ' ')" >>"$SUMMARY"
@@ -66,7 +65,6 @@ smoke() { # <场景> <smoke-agent.sh 的开关> [--unattended]：结论看退出
 
 for scene in "${SCENES[@]}"; do
     case "$scene" in
-        S11) smoke "$scene" --assistant ;;
         S13) smoke "$scene" --assistant --unattended ;;
         S14) smoke "$scene" --method --unattended ;;
         S17) smoke "$scene" --fcpxml ;;
@@ -83,8 +81,12 @@ for scene in "${SCENES[@]}"; do
                 perf_lock_wait accept.sh
                 screen_lock_take "accept.sh（PID $$）：${scene}，拉起剪辑Agent"
             fi
-            python3 -I "$NATIVE/Tests/App/Accept/accept.py" "$scene" "$APP/Contents/MacOS" "$RUN" "$FFMPEG" "$OUT" ||
-                printf '%s\tfail\t0\t验收脚本自己出错退出\n' "$scene" >>"$SUMMARY"
+            if [ "$scene" = S11 ] && ! spoken_prepare "$RUN"; then
+                printf '%s\tblocked\t0\t%s\n' "$scene" "$SPOKEN_WHY" >>"$SUMMARY"
+            else
+                python3 -I "$NATIVE/Tests/App/Accept/accept.py" "$scene" "$APP/Contents/MacOS" "$RUN" "$FFMPEG" "$OUT" ||
+                    printf '%s\tfail\t0\t验收脚本自己出错退出\n' "$scene" >>"$SUMMARY"
+            fi
             if screen_lock_mine; then screen_lock_release; fi
             perf_done
             rm -rf "$RUN"

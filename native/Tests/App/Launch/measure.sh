@@ -1,7 +1,7 @@
 #!/bin/bash
 # 冷启动计时（界面线 U-1）：打包 → 编测量工具 → 造库 → 拿锁 → 静盘探针 → 各组 → 再探 → 交锁 → 汇总。
 #
-#   native/Tests/App/Launch/measure.sh          三组：直接执行、`open`、驻留叫回
+#   native/Tests/App/Launch/measure.sh          四组：直接执行、`open`、驻留叫回、回到上次作品切完第一刀
 #   TCC=1 native/Tests/App/Launch/measure.sh    再加一组：`open` 拉起、作品库在外接盘上（会弹系统授权提示，
 #                                               没人点），量界面卡不卡、提示窗口在不在
 # 环境变量：RUNS（默认 10）、RUNS_RESIDENT（默认 5）、LOCK_WAIT_MIN（等锁最多几分钟，默认 60）。
@@ -17,6 +17,7 @@ source "$HERE/../../../scripts/common.sh"
 RUNS=${RUNS:-10}
 WORK="$(mktemp -d "${TMPDIR}editing-agent.XXXXXXXX")"
 R="${MEASURE_OUT:-$WORK/results}"
+SAMPLE=/Volumes/硬盘/剪辑agent/.local-ci/fixtures/sprint-20261209/sample-4k-hlg-vfr-10min.mov  # 只读引用
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 HELD_SCREEN=0
 HELD_PERF=0
@@ -33,7 +34,7 @@ cleanup() {
     release_locks
     local a
     for a in "$WORK"/fresh-*/*.app; do [ -e "$a" ] && "$LSREGISTER" -u "$a" 2>/dev/null; done
-    rm -rf "$WORK"/fresh-* "$WORK/library" "$WORK/pkg" "$WORK/probe.bin"
+    rm -rf "$WORK"/fresh-* "$WORK/library" "$WORK/cut" "$WORK/cut.run" "$WORK/pkg" "$WORK/probe.bin"
     if [ -n "${MEASURE_OUT:-}" ]; then rm -rf "$WORK"; fi
 }
 trap cleanup EXIT INT TERM
@@ -50,6 +51,7 @@ swiftc_old -swift-version 5 -O -module-cache-path "$MODULE_CACHE" \
     -o "$WORK/bench" "${SRCS[@]}"
 BENCH="$WORK/bench"
 "$BENCH" seed --library "$WORK/library" --works 200
+"$BENCH" seed --library "$WORK/cut" --works 200 --media "$SAMPLE" --cut
 
 # 每组一份系统没见过的拷贝：改包标识再重签
 fresh() {
@@ -64,6 +66,7 @@ fresh() {
 A_DIRECT="$(fresh direct)"
 A_OPEN="$(fresh open)"
 A_RESIDENT="$(fresh resident)"
+A_CUT="$(fresh cut)"
 [ "${TCC:-0}" = 1 ] && A_TCC="$(fresh tcc)"
 
 # 两把锁都走 common.sh（owner 里带令牌）。先拿 perf：它等残余负载时也等别人的 screen 锁放掉。
@@ -103,11 +106,23 @@ done
 [ "$QUIET" = yes ] || echo "盘不静：等了 5 分钟仍 > 2 毫秒，照测" | tee -a "$ENV"
 { echo "quiet_disk=$QUIET"; echo "start=$(bj)"; uptime; } >>"$ENV"
 
+# 每组开始前把访达调到最前面：最前面的应用开着大窗口，会把我们的窗口压在底下。记下当时最前面的是谁，被挡住时 S1 照它说。
+front() {
+    open -a Finder && sleep 1
+    echo "front_$1=$(lsappinfo info "$(lsappinfo front)" | sed -n '1s/^"\([^"]*\)".*/\1/p')" >>"$ENV"
+}
 N=$((RUNS + 1))
+front 1-direct
 "$BENCH" launch --app "$A_DIRECT" --mode direct --library "$WORK/library" --runs $N --work "$R" --label 1-direct
+front 2-open
 "$BENCH" launch --app "$A_OPEN" --mode open --library "$WORK/library" --inline --runs $N --work "$R" --label 2-open
+front 3-resident
 "$BENCH" launch --app "$A_RESIDENT" --mode direct --library "$WORK/library" --resident \
     --runs $((${RUNS_RESIDENT:-5} + 1)) --work "$R" --label 3-resident
+front 4-reopen-cut
+"$BENCH" launch --app "$A_CUT" --mode direct --library "$WORK/cut" --cut --runs $N --work "$R" --label 4-reopen-cut
+# 每次只核大小、修改时间和三段指纹；全文摘要读 1.8 GB，量完核一次
+grep -F "$SAMPLE" "${SAMPLE%/*}/SHA256SUMS" | shasum -a 256 -c - | tee -a "$ENV"
 if [ "${TCC:-0}" = 1 ]; then
     "$BENCH" windows >"$R/windows-before.txt"
     "$BENCH" launch --app "$A_TCC" --mode open --library "$WORK/library" --hold 6 --runs 1 --work "$R" --label 4-open-tcc

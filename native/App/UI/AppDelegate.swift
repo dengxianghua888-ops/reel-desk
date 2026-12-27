@@ -253,6 +253,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
                 if self.hooks.enabled { e.onPreviewShown = { [hooks = self.hooks] in hooks.previewShown($0) } }
                 self.editor = e
                 self.show(e)
+                self.probe.note("reopened_work", work.id)
+                self.probe.mark("reopened")
                 self.window.title = work.name
                 self.showWindow(nil)
                 self.model.rememberWork(work.id)

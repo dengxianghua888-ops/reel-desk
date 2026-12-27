@@ -324,6 +324,7 @@ final class TimelineView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         TimelinePainter(layout: layout, bounds: bounds, clipWidth: clipWidth, selection: selection, hover: hover,
                         playhead: playhead, ripple: ripple, held: activeGrab?.held).paint()
+        LaunchProbe.shared.timelineDrawn(self)
     }
 
     /// 正在拖或裁的，或者松手后等新切片的那一个。

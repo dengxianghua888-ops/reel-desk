@@ -1,6 +1,6 @@
 // 导出的视频两条路：
 // - 纯剪切：逐段「重编的头 + 直通的身」，时间戳换成成片时间；下一段的头在这一段直通时先编好（验证五第 1 项）。
-// - 重编码：读合成描述解码（走合成器时读合成器出的画面），GPU 缩到 1080p 以内（FrameScaler），优先 HEVC 硬件编码；
+// - 重编码：读合成描述解码（走合成器时读合成器缩好的画面），GPU 缩到 1080p 以内（FrameScaler），优先 HEVC 硬件编码；
 //   单轨直读的画面空档补黑场。
 //   解码、GPU 缩放、编码三段并行：每帧解出来就交给 GPU，等下一帧解码时它在缩，编码器手里同时有几帧在编。
 // 两条路都是边读边写，手里最多一段的头（不超过一个关键帧间隔）和编码器在途的几帧，内存不随片长涨。
@@ -168,15 +168,6 @@ func feedTranscode(_ timeline: ComposedTimeline, spec: TranscodeSpec, range: CMT
     let tracks = try await comp.loadTracks(withMediaType: .video)
     let start = range?.start ?? .zero
     let end = range?.end ?? MediaTime.cmTime(timeline.duration)
-    let settings = decodeSettings(tenBit: spec.tenBit)
-    func makeOutput() -> AVAssetReaderOutput? {
-        if let vc = timeline.videoComposition {
-            let output = AVAssetReaderVideoCompositionOutput(videoTracks: tracks, videoSettings: settings)
-            output.videoComposition = vc
-            return output
-        }
-        return tracks.first.map { AVAssetReaderTrackOutput(track: $0, outputSettings: settings) }
-    }
     let allGaps = spec.gaps.compactMap { g -> CMTimeRange? in
         let r = g.intersection(CMTimeRange(start: start, end: end))
         return r.duration > .zero ? r : nil
@@ -297,7 +288,9 @@ func feedTranscode(_ timeline: ComposedTimeline, spec: TranscodeSpec, range: CMT
     var last: ReadySample?
     for span in spans {
         try Task.checkCancellation()
-        guard let output = makeOutput() else { throw MediaError.failed("合成里没有视频轨") }
+        guard let output = transcodeOutput(timeline, tracks, spec, shrink: scaler != nil) else {
+            throw MediaError.failed("合成里没有视频轨")
+        }
         // 解出来的帧不再拷一份（4K 10 位一帧 24 MB）：这里只读它（缩放写到新缓冲里）。
         output.alwaysCopiesSampleData = false
         let reader = try AVAssetReader(asset: comp)
@@ -327,6 +320,17 @@ func feedTranscode(_ timeline: ComposedTimeline, spec: TranscodeSpec, range: CMT
     try await collect(down: 0)
     if finish { receiver.finish() }
     return frames
+}
+
+/// 重编码读合成的出口。走合成器时 `shrink` 让它直接交成片大小的帧；单轨直读交原大的。
+func transcodeOutput(_ timeline: ComposedTimeline, _ tracks: [AVAssetTrack], _ spec: TranscodeSpec, shrink: Bool) -> AVAssetReaderOutput? {
+    let settings = decodeSettings(tenBit: spec.tenBit)
+    guard let vc = timeline.videoComposition else {
+        return tracks.first.map { AVAssetReaderTrackOutput(track: $0, outputSettings: settings) }
+    }
+    let output = AVAssetReaderVideoCompositionOutput(videoTracks: tracks, videoSettings: settings)
+    output.videoComposition = shrink ? vc.shrunk(to: CGSize(width: spec.width, height: spec.height)) : vc
+    return output
 }
 
 /// 一帧黑场（视频范围：亮度 16、色度 128；10 位按高位对齐存）。

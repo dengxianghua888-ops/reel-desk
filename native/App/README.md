@@ -99,7 +99,7 @@ native/scripts/package.sh --out <外盘目录>  # 默认放外盘归档目录 na
 native/scripts/smoke-agent.sh             # 外接 Agent 冒烟：打包，拉起应用，经小桥剪一刀、导出、加标题看预览、
                                           # 回首页和直接退出各存封面帧；驱动在 Tests/App/Smoke/；沙箱外跑
 native/scripts/test-app.sh                # 快测：Core 的单元测试（链内核、Agent 和 Workers），沙箱外跑
-native/Tests/App/Launch/measure.sh        # 冷启动、`open`、驻留叫回计时；拿性能锁和屏幕锁，沙箱外跑
+native/Tests/App/Launch/measure.sh        # 冷启动、`open`、驻留叫回、重开切第一刀计时；拿性能锁和屏幕锁，沙箱外跑
 ```
 
 包里：`Contents/MacOS/EditingAgent`（应用）、`Contents/MacOS/editing-agent-bridge`（外接 Agent 的小桥，

@@ -292,7 +292,8 @@ public final class CompositionBuilder: Sendable {
                 while next[k] < track.count, track[next[k]].range.end <= a { next[k] += 1 }
                 if next[k] < track.count, track[next[k]].range.start <= a { layers.append(track[next[k]].layer) }
             }
-            instructions.append(CanvasInstruction(timeRange: CMTimeRange(start: a, end: b), layers: layers, color: layout.canvasColor))
+            instructions.append(CanvasInstruction(timeRange: CMTimeRange(start: a, end: b), layers: layers, color: layout.canvasColor,
+                                                  canvas: layout.renderSize))
         }
         let color = layout.canvasColor
         let cfg = AVVideoComposition.Configuration(

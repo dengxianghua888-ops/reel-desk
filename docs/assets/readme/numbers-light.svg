@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 128" width="880" height="128" role="img" aria-label="四个数字：导入到第一刀 0.15 秒（上一版约 497 秒）；读出 60 分钟素材的信息 0.16 秒（上一版 72 秒）；空作品内存 28 MB（上一版 0.95 GB）；安装包 2.6 MB（上一版 237 MB）" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<title>四个数字：导入到第一刀 0.15 秒（上一版约 497 秒）；读出 60 分钟素材的信息 0.16 秒（上一版 72 秒）；空作品内存 28 MB（上一版 0.95 GB）；安装包 2.6 MB（上一版 237 MB）</title>
+<rect x="0.5" y="0.5" width="207.0" height="127" rx="10" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="22.0" y="36" font-size="14" fill="#59636e">导入到第一刀</text>
+<text x="22.0" y="82" fill="#1f2328"><tspan font-size="40" font-weight="600">0.15</tspan><tspan font-size="18" dx="6">秒</tspan></text>
+<text x="22.0" y="108" font-size="13" fill="#59636e">上一版约 497 秒</text>
+<rect x="224.5" y="0.5" width="207.0" height="127" rx="10" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="246.0" y="36" font-size="14" fill="#59636e">读出 60 分钟素材的信息</text>
+<text x="246.0" y="82" fill="#1f2328"><tspan font-size="40" font-weight="600">0.16</tspan><tspan font-size="18" dx="6">秒</tspan></text>
+<text x="246.0" y="108" font-size="13" fill="#59636e">上一版 72 秒</text>
+<rect x="448.5" y="0.5" width="207.0" height="127" rx="10" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="470.0" y="36" font-size="14" fill="#59636e">空作品内存</text>
+<text x="470.0" y="82" fill="#1f2328"><tspan font-size="40" font-weight="600">28</tspan><tspan font-size="18" dx="6">MB</tspan></text>
+<text x="470.0" y="108" font-size="13" fill="#59636e">上一版 0.95 GB</text>
+<rect x="672.5" y="0.5" width="207.0" height="127" rx="10" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="694.0" y="36" font-size="14" fill="#59636e">安装包</text>
+<text x="694.0" y="82" fill="#1f2328"><tspan font-size="40" font-weight="600">2.6</tspan><tspan font-size="18" dx="6">MB</tspan></text>
+<text x="694.0" y="108" font-size="13" fill="#59636e">上一版 237 MB</text>
+</svg>

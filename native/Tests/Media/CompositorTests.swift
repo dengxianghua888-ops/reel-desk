@@ -111,6 +111,107 @@ extension MediaTests {
             #expect(Double(a) > 0.68 * Double(b) && Double(a) < 0.78 * Double(b), "半透明 \(a) 对原画 \(b)")
         }
 
+        /// 重编码要缩小时，合成器交出来的就是成片大小（读出口里不压画布大的帧，压着的那些是带标题导出内存的大头），
+        /// 每一帧和「按画布画好、出来再缩」逐位一样。标题在 0.1–0.4 秒，盖到直接交源帧和画标题两种。
+        @Test func transcodeReadsFramesShrunkByTheCompositor() async throws {
+            let hlg = try await Sample.hlg.url()
+            let doc = try await document([("v1", "a", "h", 0, 0.6, 0)], assets: ["h": hlg], titles: [("v2", TitleTests.sign)])
+            let tl = try await CompositionBuilder().build(doc)
+            let spec = try #require(TranscodeSpec(tl.layout, options: ExportOptions(maxLongSide: 160, maxShortSide: 90), gaps: []))
+            let tracks = try await tl.composition.loadTracks(withMediaType: .video)
+            func frames(shrink: Bool) throws -> [CVPixelBuffer] {
+                let reader = try AVAssetReader(asset: tl.composition)
+                let output = try #require(transcodeOutput(tl, tracks, spec, shrink: shrink))
+                reader.add(output)
+                reader.startReading()
+                var out: [CVPixelBuffer] = []
+                while let s = output.copyNextSampleBuffer() { if let image = CMSampleBufferGetImageBuffer(s) { out.append(image) } }
+                return out
+            }
+            let scaler = try #require(FrameScaler(width: 160, height: 90))
+            let got = try frames(shrink: true), whole = try frames(shrink: false)
+            #expect(got.count == 15 && whole.count == 15)
+            #expect(got.allSatisfy { CVPixelBufferGetWidth($0) == 160 } && whole.allSatisfy { CVPixelBufferGetWidth($0) == 320 })
+            for (k, pair) in zip(got, whole).enumerated() {
+                let want = try scaler.submit(pair.1).wait()
+                #expect(Self.samples(pair.0) == Self.samples(want), "第 \(k) 帧")
+            }
+        }
+
+        /// 重编码时合成器把画好的底稿交给 GPU 缩就接着画下一帧，不堵着等（堵着等，标题盖满全片时导出慢两成多）。
+        /// 把缩放那条 GPU 队列卡住：两帧都画完交出去时，它还一帧没缩。第三帧没有空底稿，等放行；放行以后三帧各是各的画面。
+        @Test func compositorDrawsTheNextFrameWhileTheGPUShrinks() throws {
+            let compositor = CanvasCompositor10(), scaler = try #require(FrameScaler(width: 160, height: 90))
+            compositor.scaler = scaler
+            let event = try #require(scaler.queue.device.makeSharedEvent()), gate = try #require(scaler.queue.makeCommandBuffer())
+            gate.encodeWaitForEvent(event, value: 1)
+            gate.commit()
+            let rescue = DispatchWorkItem { event.signaledValue = 1 }   // 堵着等的写法靠它放行，不挂死
+            DispatchQueue.global().asyncAfter(deadline: .now() + 5, execute: rescue)
+            let requests = [200, 500, 800].map(ShrunkRequest.init)
+            requests[..<2].forEach(compositor.startRequest)
+            compositor.queue.sync {}
+            #expect(event.signaledValue == 0, "合成器堵着等 GPU 缩完才画下一帧")
+            rescue.cancel()
+            let third = DispatchSemaphore(value: 0)
+            compositor.startRequest(requests[2])
+            compositor.queue.async { third.signal() }
+            _ = third.wait(timeout: .now() + 0.3)   // 不等底稿的写法，这会儿已经把第一帧的盖掉了
+            event.signaledValue = 1
+            let want = try requests.map { try Self.samples($0.expected()) }
+            #expect(Set(want).count == 3)
+            for (k, r) in requests.enumerated() { #expect(try Self.samples(r.wait()) == want[k], "第 \(k) 帧") }
+        }
+
+        /// 交给合成器的一次请求：320×180 的画布上一条标题，横向在 `x`（千分之），出画 160×90。
+        final class ShrunkRequest: AVAsynchronousVideoCompositionRequest, @unchecked Sendable {
+            final class Context: AVVideoCompositionRenderContext, @unchecked Sendable {
+                override var size: CGSize { CGSize(width: 160, height: 90) }
+            }
+            private let context = Context(), done = DispatchSemaphore(value: 0)
+            private let instruction: CanvasInstruction
+            private var result: Result<CVPixelBuffer, any Error>?
+
+            init(x: Int) {
+                var clip = TitleTests.sign
+                clip.transform = Transform(x: x, y: 500)
+                instruction = CanvasInstruction(timeRange: CMTimeRange(start: .zero, duration: CMTime(value: 1, timescale: 1)),
+                                                layers: [CanvasLayer(clip: clip, content: .title(TitleArtwork(clip.title!)))],
+                                                color: MaskBlurTests.color, canvas: CGSize(width: 320, height: 180))
+                super.init()
+            }
+
+            override var renderContext: AVVideoCompositionRenderContext { context }
+            override var compositionTime: CMTime { CMTime(value: 1, timescale: 5) }
+            override var videoCompositionInstruction: any AVVideoCompositionInstructionProtocol { instruction }
+            override func finish(withComposedVideoFrame frame: CVPixelBuffer) { result = .success(frame); done.signal() }
+            override func finish(with error: any Error) { result = .failure(error); done.signal() }
+
+            func wait() throws -> CVPixelBuffer { done.wait(); return try result!.get() }
+
+            /// 单独画在一张新底稿上，另用一个缩放器缩。
+            func expected() throws -> CVPixelBuffer {
+                let format = CanvasCompositor10.pixelFormat
+                let frame = try CanvasRender.frame(instruction, at: compositionTime, size: instruction.canvas!, format: format, source: { _ in nil },
+                                                   newBuffer: { try? blackFrame(width: 320, height: 180, tenBit: true) })
+                return try #require(FrameScaler(width: 160, height: 90)).submit(frame).wait()
+            }
+        }
+
+        /// 10 位 4:2:0 两个平面的码值（存在 16 位的高 10 位，低 6 位是填充，不比）。
+        static func samples(_ image: CVPixelBuffer) -> [UInt16] {
+            CVPixelBufferLockBaseAddress(image, .readOnly)
+            defer { CVPixelBufferUnlockBaseAddress(image, .readOnly) }
+            var out: [UInt16] = []
+            for p in 0..<2 {
+                let base = CVPixelBufferGetBaseAddressOfPlane(image, p)!, row = CVPixelBufferGetBytesPerRowOfPlane(image, p)
+                for y in 0..<CVPixelBufferGetHeightOfPlane(image, p) {   // 色度宽一半、每点两个数，一行也是「宽」个
+                    for x in 0..<CVPixelBufferGetWidth(image) { out.append(base.load(fromByteOffset: y * row + 2 * x, as: UInt16.self) >> 6) }
+                }
+            }
+            return out
+        }
+
         /// 素材 e（Sample.edit）入点 0.5 秒、长 1 秒、放在 0 秒的片段。
         static func clip(_ id: String, x: Int = 500, y: Int = 500, scale: Int = 1000, rotation: Int = 0, opacity: Int = 1000) -> Clip {
             Clip(id: id, asset: "e", sourceIn: ticks(0.5), sourceOut: ticks(1.5), start: 0,
